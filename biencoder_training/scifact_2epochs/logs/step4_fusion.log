@@ -1,0 +1,24 @@
+
+===== scifact: fusion of BM25 + dense/minilm =====
+validation NDCG@10 by alpha (weight on BM25):
+  0.1:0.703  0.2:0.716  0.3:0.740  0.4:0.750  0.5:0.755  0.6:0.749  0.7:0.749  0.8:0.749  0.9:0.729   -> best alpha = 0.5
+validation NDCG@10 by RRF constant c:  10:0.750  30:0.745  60:0.739  100:0.736
+
+TEST results (300 queries)
+system                      NDCG@10  Recall@100   MRR@10   MAP@100
+BM25                         0.6918      0.9309   0.6528    0.6466
+Dense (minilm)               0.6451      0.9250   0.6047    0.6031
+Hybrid RRF (c=60)            0.7159      0.9550   0.6827    0.6736
+Hybrid weighted (a=0.5)      0.7281      0.9550   0.6984    0.6928
+
+===== scifact: fusion of BM25 + dense/minilm_ft =====
+validation NDCG@10 by alpha (weight on BM25):
+  0.1:0.745  0.2:0.763  0.3:0.780  0.4:0.783  0.5:0.776  0.6:0.762  0.7:0.753  0.8:0.754  0.9:0.734   -> best alpha = 0.4
+validation NDCG@10 by RRF constant c:  10:0.772  30:0.766  60:0.758  100:0.758
+
+TEST results (300 queries)
+system                      NDCG@10  Recall@100   MRR@10   MAP@100
+BM25                         0.6918      0.9309   0.6528    0.6466
+Dense (minilm_ft)            0.6765      0.9433   0.6314    0.6269
+Hybrid RRF (c=60)            0.7344      0.9693   0.7004    0.6912
+Hybrid weighted (a=0.4)      0.7423      0.9727   0.7111    0.7062

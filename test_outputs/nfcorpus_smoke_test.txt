@@ -1,0 +1,31 @@
+nfcorpus final: 50/647
+nfcorpus final: 100/647
+nfcorpus final: 150/647
+nfcorpus final: 200/647
+nfcorpus final: 250/647
+nfcorpus final: 300/647
+nfcorpus final: 350/647
+nfcorpus final: 400/647
+nfcorpus final: 450/647
+nfcorpus final: 500/647
+nfcorpus final: 550/647
+nfcorpus final: 600/647
+
+LIVE QUERY: maple syrup
+1. MED-5056 0.8239 Total antioxidant content of alternatives to refined sugar.
+2. MED-5057 0.6511 The effects of high fructose syrup.
+3. MED-4150 0.4000 Pseudo-maple syrup urine disease due to maternal prenatal ingestion of fenugreek.
+4. MED-2219 0.3730 No harmful effect of different Coca-cola beverages after 6 months of intake on rat testes.
+5. MED-1710 0.3441 Energy and Fructose From Beverages Sweetened With Sugar or High-Fructose Corn Syrup Pose a Health Risk for Some People
+6. MED-1627 0.3072 Sweetened Beverages, Coffee, and Tea and Depression Risk among Older US Adults
+7. MED-1626 0.2837 Adverse reactions to aspartame: double-blind challenge in patients from a vulnerable population.
+8. MED-1675 0.2763 Industrial, not fruit fructose intake is associated with the severity of liver fibrosis in genotype 1 chronic hepatitis C patients.
+9. MED-5054 0.2657 The potential toxicity of artificial sweeteners.
+10. MED-2378 0.2635 Effects of Diets High in Walnuts and Flax Oil on Hemodynamic Responses to Stress and Vascular Endothelial Function
+{'dataset': 'nfcorpus', 'selected_system': 'S07', 'base': 'weighted_minilm_ft', 'reranker': 'none', 'selection_complete': True, 'fusion': 'weighted', 'alpha_bm25': 0.4, 'rrf_c': None, 'index': 'HNSW', 'M': 32, 'efConstruction': 200, 'efSearch': 256, 'build_seconds': 1.2147034540000732, 'index_bytes': 6566702, 'test_ann_overlap_at100': 0.9993188854489163, 'offline_search_mean_ms': 0.6772618454375443, 'offline_search_p95_ms': 0.7532592999268672, 'latency_sample_n': 0, 'live_avg_ms': None, 'live_p95_ms': None, 'metrics': {'val': {'ndcg@10': 0.39306034251325644, 'recall@100': 0.43720806608838375, 'mrr@10': 0.5692362335880854, 'map@100': 0.22992827837619087}, 'test': {'ndcg@10': 0.39062210075347337, 'recall@100': 0.43769151711112536, 'mrr@10': 0.5584979605877438, 'map@100': 0.21900038440679445}}}
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796282179.877876     171 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796282183.219829     171 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work

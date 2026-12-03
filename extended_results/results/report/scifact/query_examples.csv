@@ -1,0 +1,121 @@
+query_id,query,system,rank,document_id,title,relevance,judged
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S01,1,11915280,Suppression of intestinal neoplasia by deletion of Dnmt3b,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S01,2,6923961,Prostaglandin E2 promotes intestinal tumor growth via DNA methylation,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S01,3,41548287,DNMT1 Inhibition Reprograms Pancreatic Cancer Stem Cells via Upregulation of the miR-17-92 Cluster.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S01,4,5765455,"Reactive oxygen species, DNA damage, and error-prone repair: a model for genomic instability with progression in myeloid leukemia?",0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S01,5,14863011,Bcl2 Regulation by the Melanocyte Master Regulator Mitf Modulates Lineage Survival and Melanoma Cell Viability,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S02,1,37549932,Antiapoptotic BCL-2 is required for maintenance of a model leukemia.,1,True
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S02,2,4323425,BH1 and BH2 domains of Bcl-2 are required for inhibition of apoptosis and heterodimerization with Bax,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S02,3,8496132,Regulation of Bcl-2 expression by HuR in HL60 leukemia cells and A431 carcinoma cells.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S02,4,11900630,Hematopoietic stem cells and other hematopoietic cells show broad resistance to chemotherapeutic agents in vivo when overexpressing bcl-2.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S02,5,34439544,Examining BCL-2 family function with large unilamellar vesicles.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S07,1,37549932,Antiapoptotic BCL-2 is required for maintenance of a model leukemia.,1,True
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S07,2,14863011,Bcl2 Regulation by the Melanocyte Master Regulator Mitf Modulates Lineage Survival and Melanoma Cell Viability,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S07,3,4323425,BH1 and BH2 domains of Bcl-2 are required for inhibition of apoptosis and heterodimerization with Bax,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S07,4,11900630,Hematopoietic stem cells and other hematopoietic cells show broad resistance to chemotherapeutic agents in vivo when overexpressing bcl-2.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,S07,5,33638477,"BCL9 promotes tumor progression by conferring enhanced proliferative, metastatic, and angiogenic properties to cancer cells.",0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,final_hnsw,1,37549932,Antiapoptotic BCL-2 is required for maintenance of a model leukemia.,1,True
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,final_hnsw,2,14863011,Bcl2 Regulation by the Melanocyte Master Regulator Mitf Modulates Lineage Survival and Melanoma Cell Viability,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,final_hnsw,3,4323425,BH1 and BH2 domains of Bcl-2 are required for inhibition of apoptosis and heterodimerization with Bax,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,final_hnsw,4,11900630,Hematopoietic stem cells and other hematopoietic cells show broad resistance to chemotherapeutic agents in vivo when overexpressing bcl-2.,0,False
+1088,Silencing of Bcl2 is important for the maintenance and progression of tumors.,final_hnsw,5,33638477,"BCL9 promotes tumor progression by conferring enhanced proliferative, metastatic, and angiogenic properties to cancer cells.",0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S01,1,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S01,2,3825750,Aliskiren combined with losartan in type 2 diabetes and nephropathy.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S01,3,49432306,Key questions about the checkpoint blockade-are microRNAs an answer?,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S01,4,2462673,CD28 and ITK signals regulate autoreactive T cell trafficking,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S01,5,15648443,Long-term effect of aspirin on cancer risk in carriers of hereditary colorectal cancer: an analysis from the CAPP2 randomised controlled trial,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S02,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S02,2,22635278,Immunotherapy of metastatic kidney cancer.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S02,3,4468861,Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S02,4,12705056,Cytokines and anti-cytokine biologicals in autoimmunity: present and future.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S02,5,22968257,Histone/protein deacetylase inhibitors increase suppressive functions of human FOXP3+ Tregs.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S07,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S07,2,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S07,3,3825750,Aliskiren combined with losartan in type 2 diabetes and nephropathy.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S07,4,25589047,Treatment-related mortality with bevacizumab in cancer patients: a meta-analysis.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,S07,5,1900152,Beyond melanoma: inhibiting the PD-1/PD-L1 pathway in solid tumors.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,final_hnsw,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,final_hnsw,2,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,final_hnsw,3,3825750,Aliskiren combined with losartan in type 2 diabetes and nephropathy.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,final_hnsw,4,25589047,Treatment-related mortality with bevacizumab in cancer patients: a meta-analysis.,0,False
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,final_hnsw,5,1900152,Beyond melanoma: inhibiting the PD-1/PD-L1 pathway in solid tumors.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S01,1,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S01,2,49432306,Key questions about the checkpoint blockade-are microRNAs an answer?,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S01,3,37164306,Knockdown of the co-chaperone Hop promotes extranuclear accumulation of Stat3 in mouse embryonic stem cells.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S01,4,3825750,Aliskiren combined with losartan in type 2 diabetes and nephropathy.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S01,5,15648443,Long-term effect of aspirin on cancer risk in carriers of hereditary colorectal cancer: an analysis from the CAPP2 randomised controlled trial,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S02,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S02,2,22635278,Immunotherapy of metastatic kidney cancer.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S02,3,10162553,"Ablation and regeneration of tolerance-inducing medullary thymic epithelial cells after cyclosporine, cyclophosphamide, and dexamethasone treatment.",0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S02,4,12705056,Cytokines and anti-cytokine biologicals in autoimmunity: present and future.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S02,5,4468861,Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S07,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S07,2,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S07,3,22635278,Immunotherapy of metastatic kidney cancer.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S07,4,1900152,Beyond melanoma: inhibiting the PD-1/PD-L1 pathway in solid tumors.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,S07,5,4468861,Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,final_hnsw,1,11335781,Is autoimmunity the Achilles' heel of cancer immunotherapy?,1,True
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,final_hnsw,2,1454773,"In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates.",0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,final_hnsw,3,22635278,Immunotherapy of metastatic kidney cancer.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,final_hnsw,4,1900152,Beyond melanoma: inhibiting the PD-1/PD-L1 pathway in solid tumors.,0,False
+1279,The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.,final_hnsw,5,4468861,Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer,0,False
+70,Activation of PPM1D suppresses p53 function.,S01,1,5956380,Exome sequencing identifies somatic gain-of-function PPM1D mutations in brainstem gliomas,1,True
+70,Activation of PPM1D suppresses p53 function.,S01,2,4414547,Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer,1,True
+70,Activation of PPM1D suppresses p53 function.,S01,3,27949347,Putting p53 in Context,0,False
+70,Activation of PPM1D suppresses p53 function.,S01,4,9483851,Unravelling mechanisms of p53-mediated tumour suppression,0,False
+70,Activation of PPM1D suppresses p53 function.,S01,5,42489926,Small-molecule antagonists of p53-MDM2 binding: research tools and potential therapeutics.,0,False
+70,Activation of PPM1D suppresses p53 function.,S02,1,9483851,Unravelling mechanisms of p53-mediated tumour suppression,0,False
+70,Activation of PPM1D suppresses p53 function.,S02,2,27949347,Putting p53 in Context,0,False
+70,Activation of PPM1D suppresses p53 function.,S02,3,11903247,Regulation of autophagy by cytoplasmic p53,0,False
+70,Activation of PPM1D suppresses p53 function.,S02,4,6896063,Senescence and aging: the critical roles of p53,0,False
+70,Activation of PPM1D suppresses p53 function.,S02,5,28107602,Schedule-dependent interaction between anticancer treatments,0,False
+70,Activation of PPM1D suppresses p53 function.,S07,1,5956380,Exome sequencing identifies somatic gain-of-function PPM1D mutations in brainstem gliomas,1,True
+70,Activation of PPM1D suppresses p53 function.,S07,2,9483851,Unravelling mechanisms of p53-mediated tumour suppression,0,False
+70,Activation of PPM1D suppresses p53 function.,S07,3,4414547,Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer,1,True
+70,Activation of PPM1D suppresses p53 function.,S07,4,27949347,Putting p53 in Context,0,False
+70,Activation of PPM1D suppresses p53 function.,S07,5,6896063,Senescence and aging: the critical roles of p53,0,False
+70,Activation of PPM1D suppresses p53 function.,final_hnsw,1,5956380,Exome sequencing identifies somatic gain-of-function PPM1D mutations in brainstem gliomas,1,True
+70,Activation of PPM1D suppresses p53 function.,final_hnsw,2,9483851,Unravelling mechanisms of p53-mediated tumour suppression,0,False
+70,Activation of PPM1D suppresses p53 function.,final_hnsw,3,4414547,Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer,1,True
+70,Activation of PPM1D suppresses p53 function.,final_hnsw,4,27949347,Putting p53 in Context,0,False
+70,Activation of PPM1D suppresses p53 function.,final_hnsw,5,6896063,Senescence and aging: the critical roles of p53,0,False
+743,Macrolides protect against myocardial infarction.,S01,1,32159283,Antibiotics and risk of subsequent first-time acute myocardial infarction.,1,True
+743,Macrolides protect against myocardial infarction.,S01,2,20526907,How much alcohol and how often? Population based case-control study of alcohol consumption and risk of a major coronary event.,0,False
+743,Macrolides protect against myocardial infarction.,S01,3,10576136,Interleukin-33 prevents apoptosis and improves survival after experimental myocardial infarction through ST2 signaling.,0,False
+743,Macrolides protect against myocardial infarction.,S01,4,43629704,Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. West of Scotland Coronary Prevention Study Group.,0,False
+743,Macrolides protect against myocardial infarction.,S01,5,34873974,Diagnostic accuracy of single baseline measurement of Elecsys Troponin T high-sensitive assay for diagnosis of acute myocardial infarction in emergency department: systematic review and meta-analysis,0,False
+743,Macrolides protect against myocardial infarction.,S02,1,3984231,Caveolin-1 deletion exacerbates cardiac interstitial fibrosis by promoting M2 macrophage activation in mice after myocardial infarction.,0,False
+743,Macrolides protect against myocardial infarction.,S02,2,6270720,Myeloid differentiation factor-88/interleukin-1 signaling controls cardiac fibrosis and heart failure progression in inflammatory dilated cardiomyopathy.,0,False
+743,Macrolides protect against myocardial infarction.,S02,3,7662206,A Century of Cholesterol and Coronaries: From Plaques to Genes to Statins,0,False
+743,Macrolides protect against myocardial infarction.,S02,4,17897801,Effects of Abciximab on the architecture of platelet-rich clots in patients with acute myocardial infarction undergoing primary coronary intervention.,0,False
+743,Macrolides protect against myocardial infarction.,S02,5,4020950,Roles of exosomes in cardioprotection.,0,False
+743,Macrolides protect against myocardial infarction.,S07,1,32159283,Antibiotics and risk of subsequent first-time acute myocardial infarction.,1,True
+743,Macrolides protect against myocardial infarction.,S07,2,3984231,Caveolin-1 deletion exacerbates cardiac interstitial fibrosis by promoting M2 macrophage activation in mice after myocardial infarction.,0,False
+743,Macrolides protect against myocardial infarction.,S07,3,17897801,Effects of Abciximab on the architecture of platelet-rich clots in patients with acute myocardial infarction undergoing primary coronary intervention.,0,False
+743,Macrolides protect against myocardial infarction.,S07,4,6270720,Myeloid differentiation factor-88/interleukin-1 signaling controls cardiac fibrosis and heart failure progression in inflammatory dilated cardiomyopathy.,0,False
+743,Macrolides protect against myocardial infarction.,S07,5,8290953,Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue.,0,False
+743,Macrolides protect against myocardial infarction.,final_hnsw,1,32159283,Antibiotics and risk of subsequent first-time acute myocardial infarction.,1,True
+743,Macrolides protect against myocardial infarction.,final_hnsw,2,3984231,Caveolin-1 deletion exacerbates cardiac interstitial fibrosis by promoting M2 macrophage activation in mice after myocardial infarction.,0,False
+743,Macrolides protect against myocardial infarction.,final_hnsw,3,17897801,Effects of Abciximab on the architecture of platelet-rich clots in patients with acute myocardial infarction undergoing primary coronary intervention.,0,False
+743,Macrolides protect against myocardial infarction.,final_hnsw,4,6270720,Myeloid differentiation factor-88/interleukin-1 signaling controls cardiac fibrosis and heart failure progression in inflammatory dilated cardiomyopathy.,0,False
+743,Macrolides protect against myocardial infarction.,final_hnsw,5,8290953,Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue.,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S01,1,12471115,The PneuCarriage Project: A Multi-Centre Comparative Study to Identify the Best Serotyping Methods for Examining Pneumococcal Carriage in Vaccine Evaluation Studies,1,True
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S01,2,54440,Empirical Bayesian models for analysing molecular serotyping microarrays,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S01,3,15274349,Development of the Human Infant Intestinal Microbiota,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S01,4,12030680,Measurement and clinical monitoring of human lymphocyte clonality by massively parallel VDJ pyrosequencing.,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S01,5,14550841,Asymmetric Cell Divisions Sustain Long-Term  Hematopoiesis from Single-sorted Human Fetal Liver Cells ,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S02,1,54440,Empirical Bayesian models for analysing molecular serotyping microarrays,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S02,2,24979644,Frozen robust multiarray analysis (fRMA).,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S02,3,24234341,lumi: a pipeline for processing Illumina microarray.,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S02,4,15570962,Choosing Haplotype-Tagging SNPS Based on Unphased Genotype Data Using a Preliminary Sample of Unrelated Subjects with an Example from the Multiethnic Cohort Study,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S02,5,14717213,Corresponding author:,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S07,1,54440,Empirical Bayesian models for analysing molecular serotyping microarrays,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S07,2,24979644,Frozen robust multiarray analysis (fRMA).,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S07,3,24234341,lumi: a pipeline for processing Illumina microarray.,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S07,4,12471115,The PneuCarriage Project: A Multi-Centre Comparative Study to Identify the Best Serotyping Methods for Examining Pneumococcal Carriage in Vaccine Evaluation Studies,1,True
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,S07,5,23586085,Chromatin immunoprecipitation and microarray-based analysis of protein location,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,final_hnsw,1,54440,Empirical Bayesian models for analysing molecular serotyping microarrays,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,final_hnsw,2,24979644,Frozen robust multiarray analysis (fRMA).,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,final_hnsw,3,24234341,lumi: a pipeline for processing Illumina microarray.,0,False
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,final_hnsw,4,12471115,The PneuCarriage Project: A Multi-Centre Comparative Study to Identify the Best Serotyping Methods for Examining Pneumococcal Carriage in Vaccine Evaluation Studies,1,True
+785,Microarray results from culture-amplified mixtures of serotypes correlate poorly with microarray results from uncultured mixtures.,final_hnsw,5,23586085,Chromatin immunoprecipitation and microarray-based analysis of protein location,0,False

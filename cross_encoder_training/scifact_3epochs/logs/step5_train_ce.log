@@ -1,0 +1,27 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796236000.232749     395 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+scifact: CE fine-tuning on cuda: 746 positives, 1492 hard negatives, 746 random negatives
+  epoch 1 step 25 loss 0.2556
+  epoch 1 step 50 loss 0.5523
+  epoch 1 step 75 loss 0.8351
+  epoch 1 step 100 loss 0.2803
+  epoch 1 step 125 loss 0.4304
+  epoch 1 step 150 loss 0.1937
+  epoch 1 step 175 loss 0.4607
+{'epoch': 1, 'loss': 0.4273455769998983}
+  epoch 2 step 25 loss 0.3803
+  epoch 2 step 50 loss 0.3138
+  epoch 2 step 75 loss 0.0919
+  epoch 2 step 100 loss 0.4141
+  epoch 2 step 125 loss 0.6538
+  epoch 2 step 150 loss 0.5813
+  epoch 2 step 175 loss 0.3785
+{'epoch': 2, 'loss': 0.3165891425694055}
+  epoch 3 step 25 loss 0.1113
+  epoch 3 step 50 loss 0.2212
+  epoch 3 step 75 loss 0.4225
+  epoch 3 step 100 loss 0.1885
+  epoch 3 step 125 loss 0.3880
+  epoch 3 step 150 loss 0.3656
+  epoch 3 step 175 loss 0.0762
+{'epoch': 3, 'loss': 0.2903178382595194}

@@ -1,0 +1,706 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796229619.756741     213 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+nfcorpus: dense fine-tuning, 110575 pairs / 2590 queries on cuda
+WARNING:sentence_transformers.base.model:The `tokenize` method is deprecated, please use `preprocess` instead.
+  epoch 1 step 20 loss 2.4994
+  epoch 1 step 40 loss 2.4081
+  epoch 1 step 60 loss 2.9958
+  epoch 1 step 80 loss 2.8419
+  epoch 1 step 100 loss 2.5778
+  epoch 1 step 120 loss 1.9762
+  epoch 1 step 140 loss 2.3700
+  epoch 1 step 160 loss 2.2509
+  epoch 1 step 180 loss 1.9424
+  epoch 1 step 200 loss 2.4820
+  epoch 1 step 220 loss 2.5879
+  epoch 1 step 240 loss 2.2053
+  epoch 1 step 260 loss 2.2866
+  epoch 1 step 280 loss 2.7629
+  epoch 1 step 300 loss 2.8079
+  epoch 1 step 320 loss 2.6412
+  epoch 1 step 340 loss 2.1056
+  epoch 1 step 360 loss 2.2826
+  epoch 1 step 380 loss 2.0717
+  epoch 1 step 400 loss 2.6180
+  epoch 1 step 420 loss 1.8582
+  epoch 1 step 440 loss 2.6740
+  epoch 1 step 460 loss 2.4911
+  epoch 1 step 480 loss 2.4803
+  epoch 1 step 500 loss 1.9370
+  epoch 1 step 520 loss 2.6475
+  epoch 1 step 540 loss 1.9666
+  epoch 1 step 560 loss 2.2988
+  epoch 1 step 580 loss 2.2871
+  epoch 1 step 600 loss 2.3479
+  epoch 1 step 620 loss 1.9349
+  epoch 1 step 640 loss 2.0976
+  epoch 1 step 660 loss 1.7747
+  epoch 1 step 680 loss 2.2420
+  epoch 1 step 700 loss 1.8169
+  epoch 1 step 720 loss 2.1849
+  epoch 1 step 740 loss 2.3643
+  epoch 1 step 760 loss 2.0592
+  epoch 1 step 780 loss 2.1180
+  epoch 1 step 800 loss 2.1834
+  epoch 1 step 820 loss 2.0502
+  epoch 1 step 840 loss 2.4791
+  epoch 1 step 860 loss 2.0819
+  epoch 1 step 880 loss 2.1597
+  epoch 1 step 900 loss 2.6343
+  epoch 1 step 920 loss 2.5452
+  epoch 1 step 940 loss 2.1788
+  epoch 1 step 960 loss 2.2865
+  epoch 1 step 980 loss 2.0649
+  epoch 1 step 1000 loss 2.2013
+  epoch 1 step 1020 loss 1.7004
+  epoch 1 step 1040 loss 2.0621
+  epoch 1 step 1060 loss 2.4760
+  epoch 1 step 1080 loss 2.0125
+  epoch 1 step 1100 loss 2.2409
+  epoch 1 step 1120 loss 2.0686
+  epoch 1 step 1140 loss 2.0983
+  epoch 1 step 1160 loss 1.9784
+  epoch 1 step 1180 loss 1.9959
+  epoch 1 step 1200 loss 1.4382
+  epoch 1 step 1220 loss 1.7301
+  epoch 1 step 1240 loss 2.2951
+  epoch 1 step 1260 loss 2.3866
+  epoch 1 step 1280 loss 1.6106
+  epoch 1 step 1300 loss 2.0472
+  epoch 1 step 1320 loss 2.2130
+  epoch 1 step 1340 loss 2.0752
+  epoch 1 step 1360 loss 1.8671
+  epoch 1 step 1380 loss 1.4965
+  epoch 1 step 1400 loss 2.6425
+  epoch 1 step 1420 loss 2.3293
+  epoch 1 step 1440 loss 2.2769
+  epoch 1 step 1460 loss 2.1339
+  epoch 1 step 1480 loss 2.3916
+  epoch 1 step 1500 loss 1.9527
+  epoch 1 step 1520 loss 2.2369
+  epoch 1 step 1540 loss 2.2056
+  epoch 1 step 1560 loss 2.2006
+  epoch 1 step 1580 loss 2.3508
+  epoch 1 step 1600 loss 2.0223
+  epoch 1 step 1620 loss 1.9387
+  epoch 1 step 1640 loss 2.1801
+  epoch 1 step 1660 loss 2.3464
+  epoch 1 step 1680 loss 1.6304
+  epoch 1 step 1700 loss 1.8670
+  epoch 1 step 1720 loss 1.9532
+  epoch 1 step 1740 loss 1.4457
+  epoch 1 step 1760 loss 1.6193
+  epoch 1 step 1780 loss 1.6557
+  epoch 1 step 1800 loss 2.1500
+  epoch 1 step 1820 loss 2.0750
+  epoch 1 step 1840 loss 2.2490
+  epoch 1 step 1860 loss 2.3840
+  epoch 1 step 1880 loss 1.7906
+  epoch 1 step 1900 loss 2.0773
+  epoch 1 step 1920 loss 1.4784
+  epoch 1 step 1940 loss 1.3821
+  epoch 1 step 1960 loss 1.9298
+  epoch 1 step 1980 loss 1.7369
+  epoch 1 step 2000 loss 1.7698
+  epoch 1 step 2020 loss 1.9336
+  epoch 1 step 2040 loss 1.7409
+  epoch 1 step 2060 loss 1.4514
+  epoch 1 step 2080 loss 1.5637
+  epoch 1 step 2100 loss 1.7342
+  epoch 1 step 2120 loss 2.4439
+  epoch 1 step 2140 loss 1.6922
+  epoch 1 step 2160 loss 1.5686
+  epoch 1 step 2180 loss 1.9185
+  epoch 1 step 2200 loss 1.9894
+  epoch 1 step 2220 loss 1.9576
+  epoch 1 step 2240 loss 1.7492
+  epoch 1 step 2260 loss 1.5024
+  epoch 1 step 2280 loss 1.9046
+  epoch 1 step 2300 loss 2.5128
+  epoch 1 step 2320 loss 1.8076
+  epoch 1 step 2340 loss 2.1242
+  epoch 1 step 2360 loss 1.7219
+  epoch 1 step 2380 loss 1.3986
+  epoch 1 step 2400 loss 1.6283
+  epoch 1 step 2420 loss 2.3787
+  epoch 1 step 2440 loss 2.3974
+  epoch 1 step 2460 loss 2.1418
+  epoch 1 step 2480 loss 1.4587
+  epoch 1 step 2500 loss 1.5169
+  epoch 1 step 2520 loss 1.6248
+  epoch 1 step 2540 loss 1.7625
+  epoch 1 step 2560 loss 2.2204
+  epoch 1 step 2580 loss 2.0136
+  epoch 1 step 2600 loss 1.5104
+  epoch 1 step 2620 loss 1.3474
+  epoch 1 step 2640 loss 2.0038
+  epoch 1 step 2660 loss 1.8076
+  epoch 1 step 2680 loss 1.5024
+  epoch 1 step 2700 loss 1.4496
+  epoch 1 step 2720 loss 2.2332
+  epoch 1 step 2740 loss 1.4493
+  epoch 1 step 2760 loss 1.8595
+  epoch 1 step 2780 loss 1.7959
+  epoch 1 step 2800 loss 1.9613
+  epoch 1 step 2820 loss 1.9147
+  epoch 1 step 2840 loss 1.8399
+  epoch 1 step 2860 loss 1.6298
+  epoch 1 step 2880 loss 1.4145
+  epoch 1 step 2900 loss 1.1894
+  epoch 1 step 2920 loss 2.0058
+  epoch 1 step 2940 loss 1.6719
+  epoch 1 step 2960 loss 1.1423
+  epoch 1 step 2980 loss 1.7577
+  epoch 1 step 3000 loss 1.7576
+  epoch 1 step 3020 loss 1.7838
+  epoch 1 step 3040 loss 2.0024
+  epoch 1 step 3060 loss 1.4888
+  epoch 1 step 3080 loss 1.4477
+  epoch 1 step 3100 loss 1.8749
+  epoch 1 step 3120 loss 1.7488
+  epoch 1 step 3140 loss 1.9565
+  epoch 1 step 3160 loss 1.8165
+  epoch 1 step 3180 loss 1.6783
+  epoch 1 step 3200 loss 1.6217
+  epoch 1 step 3220 loss 1.9597
+  epoch 1 step 3240 loss 1.8697
+  epoch 1 step 3260 loss 1.8539
+  epoch 1 step 3280 loss 1.8576
+  epoch 1 step 3300 loss 1.5502
+  epoch 1 step 3320 loss 1.3985
+  epoch 1 step 3340 loss 1.5520
+  epoch 1 step 3360 loss 1.1503
+  epoch 1 step 3380 loss 2.1579
+  epoch 1 step 3400 loss 1.6420
+  epoch 1 step 3420 loss 1.5572
+  epoch 1 step 3440 loss 1.4959
+  epoch 1 step 3460 loss 2.5909
+  epoch 1 step 3480 loss 2.2866
+  epoch 1 step 3500 loss 2.1074
+  epoch 1 step 3520 loss 1.1334
+  epoch 1 step 3540 loss 1.3964
+  epoch 1 step 3560 loss 1.4606
+  epoch 1 step 3580 loss 2.0607
+  epoch 1 step 3600 loss 1.7278
+  epoch 1 step 3620 loss 1.8237
+  epoch 1 step 3640 loss 1.2465
+  epoch 1 step 3660 loss 1.9280
+  epoch 1 step 3680 loss 1.7683
+  epoch 1 step 3700 loss 2.1296
+  epoch 1 step 3720 loss 1.3491
+  epoch 1 step 3740 loss 1.6371
+  epoch 1 step 3760 loss 2.0843
+  epoch 1 step 3780 loss 1.1016
+  epoch 1 step 3800 loss 1.4538
+  epoch 1 step 3820 loss 1.6042
+  epoch 1 step 3840 loss 1.4276
+  epoch 1 step 3860 loss 1.3075
+  epoch 1 step 3880 loss 1.0962
+  epoch 1 step 3900 loss 1.8277
+  epoch 1 step 3920 loss 1.3535
+  epoch 1 step 3940 loss 1.8426
+  epoch 1 step 3960 loss 1.6191
+  epoch 1 step 3980 loss 1.4046
+  epoch 1 step 4000 loss 1.4477
+  epoch 1 step 4020 loss 1.5245
+  epoch 1 step 4040 loss 1.2707
+  epoch 1 step 4060 loss 1.6567
+  epoch 1 step 4080 loss 1.3372
+  epoch 1 step 4100 loss 2.0139
+  epoch 1 step 4120 loss 1.8810
+  epoch 1 step 4140 loss 1.0556
+  epoch 1 step 4160 loss 1.6872
+  epoch 1 step 4180 loss 1.4726
+  epoch 1 step 4200 loss 1.7384
+  epoch 1 step 4220 loss 0.8759
+  epoch 1 step 4240 loss 0.9863
+  epoch 1 step 4260 loss 1.3881
+  epoch 1 step 4280 loss 1.9805
+  epoch 1 step 4300 loss 1.7746
+  epoch 1 step 4320 loss 1.2600
+  epoch 1 step 4340 loss 2.1812
+  epoch 1 step 4360 loss 1.7228
+  epoch 1 step 4380 loss 1.6467
+  epoch 1 step 4400 loss 1.1889
+  epoch 1 step 4420 loss 1.1917
+  epoch 1 step 4440 loss 1.3979
+  epoch 1 step 4460 loss 1.9361
+  epoch 1 step 4480 loss 1.5704
+  epoch 1 step 4500 loss 1.5386
+  epoch 1 step 4520 loss 1.3132
+  epoch 1 step 4540 loss 1.0965
+  epoch 1 step 4560 loss 2.2434
+  epoch 1 step 4580 loss 1.5824
+  epoch 1 step 4600 loss 2.0578
+  epoch 1 step 4620 loss 1.7301
+  epoch 1 step 4640 loss 1.5763
+  epoch 1 step 4660 loss 2.1173
+  epoch 1 step 4680 loss 1.7947
+  epoch 1 step 4700 loss 1.5864
+  epoch 1 step 4720 loss 1.9440
+  epoch 1 step 4740 loss 1.0403
+  epoch 1 step 4760 loss 2.0098
+  epoch 1 step 4780 loss 1.8261
+  epoch 1 step 4800 loss 1.3331
+  epoch 1 step 4820 loss 1.0491
+  epoch 1 step 4840 loss 1.4811
+  epoch 1 step 4860 loss 1.3547
+  epoch 1 step 4880 loss 1.7346
+  epoch 1 step 4900 loss 1.8228
+  epoch 1 step 4920 loss 1.6107
+  epoch 1 step 4940 loss 1.6784
+  epoch 1 step 4960 loss 1.3253
+  epoch 1 step 4980 loss 1.6056
+  epoch 1 step 5000 loss 1.7313
+  epoch 1 step 5020 loss 1.6880
+  epoch 1 step 5040 loss 1.4669
+  epoch 1 step 5060 loss 1.8305
+  epoch 1 step 5080 loss 1.5408
+  epoch 1 step 5100 loss 1.3026
+  epoch 1 step 5120 loss 1.2576
+  epoch 1 step 5140 loss 1.4152
+  epoch 1 step 5160 loss 2.0425
+  epoch 1 step 5180 loss 1.8498
+  epoch 1 step 5200 loss 1.8650
+  epoch 1 step 5220 loss 1.8495
+  epoch 1 step 5240 loss 1.0961
+  epoch 1 step 5260 loss 1.3980
+  epoch 1 step 5280 loss 1.6741
+  epoch 1 step 5300 loss 1.6153
+  epoch 1 step 5320 loss 1.4863
+  epoch 1 step 5340 loss 1.6877
+  epoch 1 step 5360 loss 1.2125
+  epoch 1 step 5380 loss 1.2070
+  epoch 1 step 5400 loss 1.7591
+  epoch 1 step 5420 loss 1.8077
+  epoch 1 step 5440 loss 1.4735
+  epoch 1 step 5460 loss 1.3861
+  epoch 1 step 5480 loss 1.9405
+  epoch 1 step 5500 loss 1.1642
+  epoch 1 step 5520 loss 1.4817
+  epoch 1 step 5540 loss 1.8689
+  epoch 1 step 5560 loss 1.5940
+  epoch 1 step 5580 loss 1.3441
+  epoch 1 step 5600 loss 1.2369
+  epoch 1 step 5620 loss 1.6610
+  epoch 1 step 5640 loss 1.1350
+  epoch 1 step 5660 loss 1.5042
+  epoch 1 step 5680 loss 0.9481
+  epoch 1 step 5700 loss 1.3587
+  epoch 1 step 5720 loss 2.0419
+  epoch 1 step 5740 loss 1.6621
+  epoch 1 step 5760 loss 1.8882
+  epoch 1 step 5780 loss 1.0101
+  epoch 1 step 5800 loss 1.1194
+  epoch 1 step 5820 loss 1.6396
+  epoch 1 step 5840 loss 1.8428
+  epoch 1 step 5860 loss 1.7928
+  epoch 1 step 5880 loss 1.3397
+  epoch 1 step 5900 loss 1.6375
+  epoch 1 step 5920 loss 1.4590
+  epoch 1 step 5940 loss 1.5800
+  epoch 1 step 5960 loss 1.3201
+  epoch 1 step 5980 loss 1.7512
+  epoch 1 step 6000 loss 1.0568
+  epoch 1 step 6020 loss 1.7047
+  epoch 1 step 6040 loss 1.8230
+  epoch 1 step 6060 loss 1.4344
+  epoch 1 step 6080 loss 1.0474
+  epoch 1 step 6100 loss 1.6620
+  epoch 1 step 6120 loss 1.4279
+  epoch 1 step 6140 loss 1.1220
+  epoch 1 step 6160 loss 0.8135
+  epoch 1 step 6180 loss 1.7240
+  epoch 1 step 6200 loss 2.4000
+  epoch 1 step 6220 loss 1.3935
+  epoch 1 step 6240 loss 0.6679
+  epoch 1 step 6260 loss 1.3923
+  epoch 1 step 6280 loss 1.7999
+  epoch 1 step 6300 loss 1.3718
+  epoch 1 step 6320 loss 1.0273
+  epoch 1 step 6340 loss 2.0508
+  epoch 1 step 6360 loss 1.2596
+  epoch 1 step 6380 loss 1.8461
+  epoch 1 step 6400 loss 0.8786
+  epoch 1 step 6420 loss 1.8734
+  epoch 1 step 6440 loss 1.7674
+  epoch 1 step 6460 loss 1.6851
+  epoch 1 step 6480 loss 1.6436
+  epoch 1 step 6500 loss 1.8499
+  epoch 1 step 6520 loss 1.9331
+  epoch 1 step 6540 loss 1.7026
+  epoch 1 step 6560 loss 1.5577
+  epoch 1 step 6580 loss 1.1669
+  epoch 1 step 6600 loss 0.7889
+  epoch 1 step 6620 loss 1.0984
+  epoch 1 step 6640 loss 0.8337
+  epoch 1 step 6660 loss 2.1996
+  epoch 1 step 6680 loss 1.2097
+  epoch 1 step 6700 loss 2.3059
+  epoch 1 step 6720 loss 2.1385
+  epoch 1 step 6740 loss 1.3090
+  epoch 1 step 6760 loss 1.1243
+  epoch 1 step 6780 loss 1.3660
+  epoch 1 step 6800 loss 0.9509
+  epoch 1 step 6820 loss 1.5301
+  epoch 1 step 6840 loss 1.4515
+  epoch 1 step 6860 loss 1.2572
+  epoch 1 step 6880 loss 1.3119
+  epoch 1 step 6900 loss 1.6939
+  epoch 1: loss=1.7714, val nDCG@10=0.3465
+  epoch 2 step 20 loss 1.3229
+  epoch 2 step 40 loss 1.2445
+  epoch 2 step 60 loss 1.0431
+  epoch 2 step 80 loss 1.4324
+  epoch 2 step 100 loss 1.1938
+  epoch 2 step 120 loss 1.5752
+  epoch 2 step 140 loss 0.8569
+  epoch 2 step 160 loss 0.7370
+  epoch 2 step 180 loss 1.5310
+  epoch 2 step 200 loss 0.8439
+  epoch 2 step 220 loss 1.1135
+  epoch 2 step 240 loss 1.2912
+  epoch 2 step 260 loss 1.0466
+  epoch 2 step 280 loss 1.0983
+  epoch 2 step 300 loss 1.1579
+  epoch 2 step 320 loss 1.3030
+  epoch 2 step 340 loss 1.6991
+  epoch 2 step 360 loss 1.0071
+  epoch 2 step 380 loss 1.3762
+  epoch 2 step 400 loss 1.1020
+  epoch 2 step 420 loss 1.1553
+  epoch 2 step 440 loss 1.3064
+  epoch 2 step 460 loss 1.2058
+  epoch 2 step 480 loss 1.3400
+  epoch 2 step 500 loss 1.1061
+  epoch 2 step 520 loss 1.1444
+  epoch 2 step 540 loss 1.2961
+  epoch 2 step 560 loss 1.4102
+  epoch 2 step 580 loss 1.1888
+  epoch 2 step 600 loss 1.1891
+  epoch 2 step 620 loss 1.0326
+  epoch 2 step 640 loss 1.2863
+  epoch 2 step 660 loss 1.2376
+  epoch 2 step 680 loss 2.1120
+  epoch 2 step 700 loss 1.8545
+  epoch 2 step 720 loss 1.4285
+  epoch 2 step 740 loss 1.5919
+  epoch 2 step 760 loss 1.2137
+  epoch 2 step 780 loss 1.0715
+  epoch 2 step 800 loss 1.4870
+  epoch 2 step 820 loss 1.3845
+  epoch 2 step 840 loss 1.2668
+  epoch 2 step 860 loss 0.7386
+  epoch 2 step 880 loss 0.9347
+  epoch 2 step 900 loss 1.0737
+  epoch 2 step 920 loss 1.5113
+  epoch 2 step 940 loss 1.1973
+  epoch 2 step 960 loss 1.6565
+  epoch 2 step 980 loss 1.1495
+  epoch 2 step 1000 loss 1.6094
+  epoch 2 step 1020 loss 0.7419
+  epoch 2 step 1040 loss 1.0595
+  epoch 2 step 1060 loss 1.1344
+  epoch 2 step 1080 loss 1.4575
+  epoch 2 step 1100 loss 1.8408
+  epoch 2 step 1120 loss 1.0976
+  epoch 2 step 1140 loss 1.0784
+  epoch 2 step 1160 loss 0.8875
+  epoch 2 step 1180 loss 1.0395
+  epoch 2 step 1200 loss 1.0080
+  epoch 2 step 1220 loss 1.3588
+  epoch 2 step 1240 loss 1.4560
+  epoch 2 step 1260 loss 1.9763
+  epoch 2 step 1280 loss 1.1375
+  epoch 2 step 1300 loss 1.0826
+  epoch 2 step 1320 loss 1.5240
+  epoch 2 step 1340 loss 0.8145
+  epoch 2 step 1360 loss 1.2600
+  epoch 2 step 1380 loss 1.7130
+  epoch 2 step 1400 loss 1.3949
+  epoch 2 step 1420 loss 1.4580
+  epoch 2 step 1440 loss 1.4172
+  epoch 2 step 1460 loss 0.8145
+  epoch 2 step 1480 loss 1.5137
+  epoch 2 step 1500 loss 1.6727
+  epoch 2 step 1520 loss 1.4557
+  epoch 2 step 1540 loss 1.2921
+  epoch 2 step 1560 loss 1.7885
+  epoch 2 step 1580 loss 1.5220
+  epoch 2 step 1600 loss 1.6111
+  epoch 2 step 1620 loss 0.9800
+  epoch 2 step 1640 loss 1.2434
+  epoch 2 step 1660 loss 0.9804
+  epoch 2 step 1680 loss 1.5338
+  epoch 2 step 1700 loss 1.0079
+  epoch 2 step 1720 loss 0.9089
+  epoch 2 step 1740 loss 1.0200
+  epoch 2 step 1760 loss 1.5793
+  epoch 2 step 1780 loss 1.3701
+  epoch 2 step 1800 loss 1.3544
+  epoch 2 step 1820 loss 1.3389
+  epoch 2 step 1840 loss 0.8419
+  epoch 2 step 1860 loss 1.3473
+  epoch 2 step 1880 loss 1.0175
+  epoch 2 step 1900 loss 1.3687
+  epoch 2 step 1920 loss 1.4847
+  epoch 2 step 1940 loss 1.8410
+  epoch 2 step 1960 loss 1.0740
+  epoch 2 step 1980 loss 1.6843
+  epoch 2 step 2000 loss 1.0882
+  epoch 2 step 2020 loss 0.6800
+  epoch 2 step 2040 loss 0.8829
+  epoch 2 step 2060 loss 1.1613
+  epoch 2 step 2080 loss 1.3606
+  epoch 2 step 2100 loss 0.8418
+  epoch 2 step 2120 loss 1.4192
+  epoch 2 step 2140 loss 0.6920
+  epoch 2 step 2160 loss 1.0857
+  epoch 2 step 2180 loss 1.3121
+  epoch 2 step 2200 loss 0.7541
+  epoch 2 step 2220 loss 0.7334
+  epoch 2 step 2240 loss 1.4016
+  epoch 2 step 2260 loss 0.9530
+  epoch 2 step 2280 loss 0.9193
+  epoch 2 step 2300 loss 1.3379
+  epoch 2 step 2320 loss 0.6652
+  epoch 2 step 2340 loss 0.7161
+  epoch 2 step 2360 loss 1.5429
+  epoch 2 step 2380 loss 1.6444
+  epoch 2 step 2400 loss 0.7628
+  epoch 2 step 2420 loss 0.6645
+  epoch 2 step 2440 loss 0.4810
+  epoch 2 step 2460 loss 1.6579
+  epoch 2 step 2480 loss 1.6128
+  epoch 2 step 2500 loss 1.1602
+  epoch 2 step 2520 loss 1.2443
+  epoch 2 step 2540 loss 1.3065
+  epoch 2 step 2560 loss 0.9506
+  epoch 2 step 2580 loss 0.8368
+  epoch 2 step 2600 loss 1.3219
+  epoch 2 step 2620 loss 1.1409
+  epoch 2 step 2640 loss 1.6839
+  epoch 2 step 2660 loss 1.9491
+  epoch 2 step 2680 loss 1.5907
+  epoch 2 step 2700 loss 1.3228
+  epoch 2 step 2720 loss 0.9173
+  epoch 2 step 2740 loss 1.3903
+  epoch 2 step 2760 loss 0.8793
+  epoch 2 step 2780 loss 1.6902
+  epoch 2 step 2800 loss 0.7644
+  epoch 2 step 2820 loss 1.3204
+  epoch 2 step 2840 loss 0.7341
+  epoch 2 step 2860 loss 1.1851
+  epoch 2 step 2880 loss 0.6279
+  epoch 2 step 2900 loss 0.8566
+  epoch 2 step 2920 loss 0.7601
+  epoch 2 step 2940 loss 1.8579
+  epoch 2 step 2960 loss 0.8053
+  epoch 2 step 2980 loss 0.8618
+  epoch 2 step 3000 loss 0.9961
+  epoch 2 step 3020 loss 1.3152
+  epoch 2 step 3040 loss 1.3927
+  epoch 2 step 3060 loss 1.2704
+  epoch 2 step 3080 loss 0.6461
+  epoch 2 step 3100 loss 1.2582
+  epoch 2 step 3120 loss 1.3941
+  epoch 2 step 3140 loss 1.4729
+  epoch 2 step 3160 loss 1.4173
+  epoch 2 step 3180 loss 1.2025
+  epoch 2 step 3200 loss 1.0345
+  epoch 2 step 3220 loss 0.9990
+  epoch 2 step 3240 loss 0.7886
+  epoch 2 step 3260 loss 0.6481
+  epoch 2 step 3280 loss 1.3907
+  epoch 2 step 3300 loss 1.0597
+  epoch 2 step 3320 loss 1.0827
+  epoch 2 step 3340 loss 1.4122
+  epoch 2 step 3360 loss 1.4762
+  epoch 2 step 3380 loss 1.5044
+  epoch 2 step 3400 loss 0.8664
+  epoch 2 step 3420 loss 0.9005
+  epoch 2 step 3440 loss 0.7721
+  epoch 2 step 3460 loss 0.8061
+  epoch 2 step 3480 loss 0.9557
+  epoch 2 step 3500 loss 1.3505
+  epoch 2 step 3520 loss 1.4103
+  epoch 2 step 3540 loss 0.6822
+  epoch 2 step 3560 loss 1.4437
+  epoch 2 step 3580 loss 1.0063
+  epoch 2 step 3600 loss 0.6884
+  epoch 2 step 3620 loss 1.3696
+  epoch 2 step 3640 loss 1.5755
+  epoch 2 step 3660 loss 1.3478
+  epoch 2 step 3680 loss 1.4127
+  epoch 2 step 3700 loss 1.0664
+  epoch 2 step 3720 loss 0.7640
+  epoch 2 step 3740 loss 0.7489
+  epoch 2 step 3760 loss 0.9616
+  epoch 2 step 3780 loss 1.0965
+  epoch 2 step 3800 loss 1.9043
+  epoch 2 step 3820 loss 1.0365
+  epoch 2 step 3840 loss 0.8430
+  epoch 2 step 3860 loss 1.4148
+  epoch 2 step 3880 loss 1.4186
+  epoch 2 step 3900 loss 0.7480
+  epoch 2 step 3920 loss 1.3454
+  epoch 2 step 3940 loss 1.0285
+  epoch 2 step 3960 loss 1.0954
+  epoch 2 step 3980 loss 1.5002
+  epoch 2 step 4000 loss 1.1929
+  epoch 2 step 4020 loss 0.7780
+  epoch 2 step 4040 loss 1.0579
+  epoch 2 step 4060 loss 1.3617
+  epoch 2 step 4080 loss 1.0649
+  epoch 2 step 4100 loss 0.8315
+  epoch 2 step 4120 loss 1.2818
+  epoch 2 step 4140 loss 1.0295
+  epoch 2 step 4160 loss 1.4439
+  epoch 2 step 4180 loss 1.4064
+  epoch 2 step 4200 loss 0.9695
+  epoch 2 step 4220 loss 1.5212
+  epoch 2 step 4240 loss 1.1673
+  epoch 2 step 4260 loss 1.3019
+  epoch 2 step 4280 loss 1.2931
+  epoch 2 step 4300 loss 1.0688
+  epoch 2 step 4320 loss 0.9924
+  epoch 2 step 4340 loss 0.5056
+  epoch 2 step 4360 loss 1.6680
+  epoch 2 step 4380 loss 0.9404
+  epoch 2 step 4400 loss 0.8378
+  epoch 2 step 4420 loss 1.3330
+  epoch 2 step 4440 loss 1.3587
+  epoch 2 step 4460 loss 1.5128
+  epoch 2 step 4480 loss 0.9448
+  epoch 2 step 4500 loss 1.5140
+  epoch 2 step 4520 loss 1.3387
+  epoch 2 step 4540 loss 0.7698
+  epoch 2 step 4560 loss 0.7646
+  epoch 2 step 4580 loss 1.3087
+  epoch 2 step 4600 loss 1.0703
+  epoch 2 step 4620 loss 0.6475
+  epoch 2 step 4640 loss 1.6209
+  epoch 2 step 4660 loss 0.8414
+  epoch 2 step 4680 loss 1.5698
+  epoch 2 step 4700 loss 0.7704
+  epoch 2 step 4720 loss 0.9677
+  epoch 2 step 4740 loss 0.9958
+  epoch 2 step 4760 loss 1.6433
+  epoch 2 step 4780 loss 1.5811
+  epoch 2 step 4800 loss 1.6750
+  epoch 2 step 4820 loss 1.3316
+  epoch 2 step 4840 loss 1.1583
+  epoch 2 step 4860 loss 1.0120
+  epoch 2 step 4880 loss 1.0237
+  epoch 2 step 4900 loss 1.3131
+  epoch 2 step 4920 loss 1.5104
+  epoch 2 step 4940 loss 1.1250
+  epoch 2 step 4960 loss 1.9167
+  epoch 2 step 4980 loss 1.4767
+  epoch 2 step 5000 loss 1.1275
+  epoch 2 step 5020 loss 1.1240
+  epoch 2 step 5040 loss 1.3616
+  epoch 2 step 5060 loss 2.1195
+  epoch 2 step 5080 loss 1.5453
+  epoch 2 step 5100 loss 1.6402
+  epoch 2 step 5120 loss 0.8730
+  epoch 2 step 5140 loss 1.3509
+  epoch 2 step 5160 loss 1.5018
+  epoch 2 step 5180 loss 0.7049
+  epoch 2 step 5200 loss 0.8720
+  epoch 2 step 5220 loss 0.6952
+  epoch 2 step 5240 loss 0.9123
+  epoch 2 step 5260 loss 1.8102
+  epoch 2 step 5280 loss 1.1883
+  epoch 2 step 5300 loss 0.7174
+  epoch 2 step 5320 loss 0.9224
+  epoch 2 step 5340 loss 0.9850
+  epoch 2 step 5360 loss 1.4497
+  epoch 2 step 5380 loss 1.1649
+  epoch 2 step 5400 loss 1.0041
+  epoch 2 step 5420 loss 1.1619
+  epoch 2 step 5440 loss 1.3597
+  epoch 2 step 5460 loss 0.5682
+  epoch 2 step 5480 loss 1.3806
+  epoch 2 step 5500 loss 1.2231
+  epoch 2 step 5520 loss 0.6237
+  epoch 2 step 5540 loss 1.7005
+  epoch 2 step 5560 loss 1.5783
+  epoch 2 step 5580 loss 1.8427
+  epoch 2 step 5600 loss 1.7857
+  epoch 2 step 5620 loss 0.9871
+  epoch 2 step 5640 loss 1.2557
+  epoch 2 step 5660 loss 0.8262
+  epoch 2 step 5680 loss 0.6100
+  epoch 2 step 5700 loss 1.7618
+  epoch 2 step 5720 loss 0.7134
+  epoch 2 step 5740 loss 1.2217
+  epoch 2 step 5760 loss 1.5982
+  epoch 2 step 5780 loss 0.9911
+  epoch 2 step 5800 loss 1.2218
+  epoch 2 step 5820 loss 0.8874
+  epoch 2 step 5840 loss 1.3103
+  epoch 2 step 5860 loss 1.1040
+  epoch 2 step 5880 loss 1.6795
+  epoch 2 step 5900 loss 1.1080
+  epoch 2 step 5920 loss 1.4552
+  epoch 2 step 5940 loss 0.9559
+  epoch 2 step 5960 loss 0.6472
+  epoch 2 step 5980 loss 0.9482
+  epoch 2 step 6000 loss 0.7357
+  epoch 2 step 6020 loss 1.5195
+  epoch 2 step 6040 loss 1.2367
+  epoch 2 step 6060 loss 1.2695
+  epoch 2 step 6080 loss 1.5875
+  epoch 2 step 6100 loss 1.0273
+  epoch 2 step 6120 loss 1.0871
+  epoch 2 step 6140 loss 1.0102
+  epoch 2 step 6160 loss 0.7644
+  epoch 2 step 6180 loss 0.7744
+  epoch 2 step 6200 loss 1.2164
+  epoch 2 step 6220 loss 0.9636
+  epoch 2 step 6240 loss 1.0097
+  epoch 2 step 6260 loss 0.9598
+  epoch 2 step 6280 loss 1.5266
+  epoch 2 step 6300 loss 0.9735
+  epoch 2 step 6320 loss 0.7545
+  epoch 2 step 6340 loss 1.3585
+  epoch 2 step 6360 loss 1.2161
+  epoch 2 step 6380 loss 1.4452
+  epoch 2 step 6400 loss 1.0141
+  epoch 2 step 6420 loss 0.9245
+  epoch 2 step 6440 loss 1.2498
+  epoch 2 step 6460 loss 1.1551
+  epoch 2 step 6480 loss 1.1943
+  epoch 2 step 6500 loss 0.9395
+  epoch 2 step 6520 loss 2.0085
+  epoch 2 step 6540 loss 1.1289
+  epoch 2 step 6560 loss 1.0275
+  epoch 2 step 6580 loss 1.4030
+  epoch 2 step 6600 loss 0.9831
+  epoch 2 step 6620 loss 0.9650
+  epoch 2 step 6640 loss 0.7632
+  epoch 2 step 6660 loss 0.9694
+  epoch 2 step 6680 loss 0.5745
+  epoch 2 step 6700 loss 1.1055
+  epoch 2 step 6720 loss 1.9266
+  epoch 2 step 6740 loss 1.6201
+  epoch 2 step 6760 loss 0.7082
+  epoch 2 step 6780 loss 1.0556
+  epoch 2 step 6800 loss 1.1805
+  epoch 2 step 6820 loss 0.9960
+  epoch 2 step 6840 loss 1.4005
+  epoch 2 step 6860 loss 1.0229
+  epoch 2 step 6880 loss 0.9172
+  epoch 2 step 6900 loss 1.2566
+  epoch 2: loss=1.1840, val nDCG@10=0.3574
+Batches:   0%|          | 0/57 [00:00<?, ?it/s]Batches:   2%|▏         | 1/57 [00:00<00:17,  3.17it/s]Batches:   4%|▎         | 2/57 [00:00<00:15,  3.49it/s]Batches:   5%|▌         | 3/57 [00:00<00:14,  3.63it/s]Batches:   7%|▋         | 4/57 [00:01<00:14,  3.75it/s]Batches:   9%|▉         | 5/57 [00:01<00:13,  3.80it/s]Batches:  11%|█         | 6/57 [00:01<00:13,  3.85it/s]Batches:  12%|█▏        | 7/57 [00:01<00:12,  3.87it/s]Batches:  14%|█▍        | 8/57 [00:02<00:12,  3.87it/s]Batches:  16%|█▌        | 9/57 [00:02<00:12,  3.94it/s]Batches:  18%|█▊        | 10/57 [00:02<00:11,  4.00it/s]Batches:  19%|█▉        | 11/57 [00:02<00:11,  4.03it/s]Batches:  21%|██        | 12/57 [00:03<00:11,  4.05it/s]Batches:  23%|██▎       | 13/57 [00:03<00:10,  4.06it/s]Batches:  25%|██▍       | 14/57 [00:03<00:10,  4.09it/s]Batches:  26%|██▋       | 15/57 [00:03<00:10,  4.11it/s]Batches:  28%|██▊       | 16/57 [00:04<00:09,  4.11it/s]Batches:  30%|██▉       | 17/57 [00:04<00:09,  4.13it/s]Batches:  32%|███▏      | 18/57 [00:04<00:09,  4.16it/s]Batches:  33%|███▎      | 19/57 [00:04<00:09,  4.19it/s]Batches:  35%|███▌      | 20/57 [00:05<00:08,  4.20it/s]Batches:  37%|███▋      | 21/57 [00:05<00:08,  4.23it/s]Batches:  39%|███▊      | 22/57 [00:05<00:08,  4.25it/s]Batches:  40%|████      | 23/57 [00:05<00:07,  4.26it/s]Batches:  42%|████▏     | 24/57 [00:05<00:07,  4.26it/s]Batches:  44%|████▍     | 25/57 [00:06<00:07,  4.28it/s]Batches:  46%|████▌     | 26/57 [00:06<00:07,  4.31it/s]Batches:  47%|████▋     | 27/57 [00:06<00:06,  4.31it/s]Batches:  49%|████▉     | 28/57 [00:06<00:06,  4.33it/s]Batches:  51%|█████     | 29/57 [00:07<00:06,  4.36it/s]Batches:  53%|█████▎    | 30/57 [00:07<00:06,  4.38it/s]Batches:  54%|█████▍    | 31/57 [00:07<00:05,  4.42it/s]Batches:  56%|█████▌    | 32/57 [00:07<00:05,  4.45it/s]Batches:  58%|█████▊    | 33/57 [00:07<00:05,  4.46it/s]Batches:  60%|█████▉    | 34/57 [00:08<00:05,  4.46it/s]Batches:  61%|██████▏   | 35/57 [00:08<00:04,  4.48it/s]Batches:  63%|██████▎   | 36/57 [00:08<00:04,  4.49it/s]Batches:  65%|██████▍   | 37/57 [00:08<00:04,  4.49it/s]Batches:  67%|██████▋   | 38/57 [00:09<00:04,  4.48it/s]Batches:  68%|██████▊   | 39/57 [00:09<00:04,  4.49it/s]Batches:  70%|███████   | 40/57 [00:09<00:03,  4.48it/s]Batches:  72%|███████▏  | 41/57 [00:09<00:03,  4.46it/s]Batches:  74%|███████▎  | 42/57 [00:09<00:03,  4.49it/s]Batches:  75%|███████▌  | 43/57 [00:10<00:03,  4.50it/s]Batches:  77%|███████▋  | 44/57 [00:10<00:02,  4.51it/s]Batches:  79%|███████▉  | 45/57 [00:10<00:02,  4.58it/s]Batches:  81%|████████  | 46/57 [00:10<00:02,  4.60it/s]Batches:  82%|████████▏ | 47/57 [00:11<00:02,  4.67it/s]Batches:  84%|████████▍ | 48/57 [00:11<00:01,  4.73it/s]Batches:  86%|████████▌ | 49/57 [00:11<00:01,  4.76it/s]Batches:  88%|████████▊ | 50/57 [00:11<00:01,  4.78it/s]Batches:  89%|████████▉ | 51/57 [00:11<00:01,  4.56it/s]Batches:  91%|█████████ | 52/57 [00:12<00:01,  4.67it/s]Batches:  93%|█████████▎| 53/57 [00:12<00:00,  4.80it/s]Batches:  95%|█████████▍| 54/57 [00:12<00:00,  4.84it/s]Batches:  96%|█████████▋| 55/57 [00:12<00:00,  5.43it/s]Batches:  98%|█████████▊| 56/57 [00:12<00:00,  6.11it/s]Batches: 100%|██████████| 57/57 [00:12<00:00,  4.44it/s]
+Batches:   0%|          | 0/11 [00:00<?, ?it/s]Batches:  91%|█████████ | 10/11 [00:00<00:00, 96.54it/s]Batches: 100%|██████████| 11/11 [00:00<00:00, 100.49it/s]
+
+===== nfcorpus: dense / minilm_ft =====
+model dataset-specific checkpoint | dim 384 | max_seq_len 256 | device cuda
+index: NumPy exact cosine search | collection encode time 13s | avg search 0.31 ms/query
+split   NDCG@10  Recall@100   MRR@10   MAP@100
+val      0.3574      0.4135   0.5186    0.2066
+test     0.3479      0.4096   0.5118    0.1940
+BM25     0.3292      0.2487   0.5312    0.1470   <- test, for comparison

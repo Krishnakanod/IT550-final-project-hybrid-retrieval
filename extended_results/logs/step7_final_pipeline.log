@@ -1,0 +1,25 @@
+scifact final: 50/462
+scifact final: 100/462
+scifact final: 150/462
+scifact final: 200/462
+scifact final: 250/462
+scifact final: 300/462
+scifact final: 350/462
+scifact final: 400/462
+scifact final: 450/462
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796240175.008417     431 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'dataset': 'scifact', 'selected_system': 'S07', 'base': 'weighted_minilm_ft', 'reranker': 'none', 'selection_complete': True, 'fusion': 'weighted', 'alpha_bm25': 0.4, 'rrf_c': None, 'index': 'HNSW', 'M': 32, 'efConstruction': 200, 'efSearch': 256, 'build_seconds': 1.4357466389992624, 'index_bytes': 9368406, 'test_ann_overlap_at100': 0.9994333333333335, 'offline_search_mean_ms': 0.5547668030031314, 'offline_search_p95_ms': 0.7738898488241828, 'latency_sample_n': 100, 'live_avg_ms': 7.147891720014741, 'live_p95_ms': 7.618753749011375, 'metrics': {'val': {'ndcg@10': 0.7942495435991319, 'recall@100': 0.9876543209876543, 'mrr@10': 0.7638007054673721, 'map@100': 0.7645723427916851}, 'test': {'ndcg@10': 0.754794773126187, 'recall@100': 0.9743333333333334, 'mrr@10': 0.7224761904761905, 'map@100': 0.7160252923680637}}}
+nfcorpus final: 50/647
+nfcorpus final: 100/647
+nfcorpus final: 150/647
+nfcorpus final: 200/647
+nfcorpus final: 250/647
+nfcorpus final: 300/647
+nfcorpus final: 350/647
+nfcorpus final: 400/647
+nfcorpus final: 450/647
+nfcorpus final: 500/647
+nfcorpus final: 550/647
+nfcorpus final: 600/647
+{'dataset': 'nfcorpus', 'selected_system': 'S07', 'base': 'weighted_minilm_ft', 'reranker': 'none', 'selection_complete': True, 'fusion': 'weighted', 'alpha_bm25': 0.4, 'rrf_c': None, 'index': 'HNSW', 'M': 32, 'efConstruction': 200, 'efSearch': 256, 'build_seconds': 1.2322806709998986, 'index_bytes': 6566702, 'test_ann_overlap_at100': 0.9992569659442724, 'offline_search_mean_ms': 0.5896904992496865, 'offline_search_p95_ms': 0.6935519995749928, 'latency_sample_n': 100, 'live_avg_ms': 6.493741690028401, 'live_p95_ms': 6.942204750612291, 'metrics': {'val': {'ndcg@10': 0.39306034251325644, 'recall@100': 0.43720806608838375, 'mrr@10': 0.5692362335880854, 'map@100': 0.22992827837619087}, 'test': {'ndcg@10': 0.39062210075347337, 'recall@100': 0.43769151711112536, 'mrr@10': 0.5584979605877438, 'map@100': 0.21897953322495253}}}

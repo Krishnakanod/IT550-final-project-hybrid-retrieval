@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Credentials
+.env
+.env.*
+kaggle.json
+*.pem
+
+# Large model artifacts
+checkpoints/
+embeddings/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Inference caches
+ce_cache/
+*.sqlite
+*.sqlite3
+*.db
+
+# Compressed archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# LaTeX temporary files
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Raw datasets (adjust to your folder structure)
+**/data/scifact/
+**/data/nfcorpus/

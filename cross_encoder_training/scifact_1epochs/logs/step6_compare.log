@@ -1,0 +1,64 @@
+  S01 BM25: val nDCG=0.7238 | test nDCG=0.6918
+  S02 Pretrained dense: val nDCG=0.6945 | test nDCG=0.6451
+  S03 Fine-tuned dense: val nDCG=0.7561 | test nDCG=0.7055
+  S04 BM25 + pretrained dense (RRF): val nDCG=0.7386 | test nDCG=0.7159
+  S05 BM25 + fine-tuned dense (RRF): val nDCG=0.7731 | test nDCG=0.7409
+  S06 BM25 + pretrained dense (weighted): val nDCG=0.7545 | test nDCG=0.7281
+  S07 BM25 + fine-tuned dense (weighted): val nDCG=0.7942 | test nDCG=0.7548
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796235420.161001     379 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  CE loaded: cross-encoder/ms-marco-MiniLM-L-6-v2 on cuda
+scifact/pretrained: 25/462 queries, elapsed 23.7s (includes cache hits)
+scifact/pretrained: 50/462 queries, elapsed 38.3s (includes cache hits)
+scifact/pretrained: 75/462 queries, elapsed 53.0s (includes cache hits)
+scifact/pretrained: 100/462 queries, elapsed 67.3s (includes cache hits)
+scifact/pretrained: 125/462 queries, elapsed 82.2s (includes cache hits)
+scifact/pretrained: 150/462 queries, elapsed 97.0s (includes cache hits)
+scifact/pretrained: 175/462 queries, elapsed 111.7s (includes cache hits)
+scifact/pretrained: 200/462 queries, elapsed 126.7s (includes cache hits)
+scifact/pretrained: 225/462 queries, elapsed 141.9s (includes cache hits)
+scifact/pretrained: 250/462 queries, elapsed 156.7s (includes cache hits)
+scifact/pretrained: 275/462 queries, elapsed 171.7s (includes cache hits)
+scifact/pretrained: 300/462 queries, elapsed 186.2s (includes cache hits)
+scifact/pretrained: 325/462 queries, elapsed 201.5s (includes cache hits)
+scifact/pretrained: 350/462 queries, elapsed 216.9s (includes cache hits)
+scifact/pretrained: 375/462 queries, elapsed 231.9s (includes cache hits)
+scifact/pretrained: 400/462 queries, elapsed 247.5s (includes cache hits)
+scifact/pretrained: 425/462 queries, elapsed 263.0s (includes cache hits)
+scifact/pretrained: 450/462 queries, elapsed 278.5s (includes cache hits)
+scifact/pretrained: 462/462 queries, elapsed 286.1s (includes cache hits)
+  S08 BM25 + pretrained CE: val nDCG=0.7048 | test nDCG=0.6812
+  S09 Pretrained dense + pretrained CE: val nDCG=0.7101 | test nDCG=0.6817
+  S10 Fine-tuned dense + pretrained CE: val nDCG=0.7153 | test nDCG=0.6853
+  S11 BM25 + pretrained dense (RRF) + pretrained CE: val nDCG=0.7040 | test nDCG=0.6783
+  S12 BM25 + fine-tuned dense (RRF) + pretrained CE: val nDCG=0.7044 | test nDCG=0.6796
+  S13 BM25 + pretrained dense (weighted) + pretrained CE: val nDCG=0.7055 | test nDCG=0.6792
+  S14 BM25 + fine-tuned dense (weighted) + pretrained CE: val nDCG=0.7056 | test nDCG=0.6798
+  CE loaded: results/checkpoints/scifact_ce on cuda
+scifact/finetuned: 25/462 queries, elapsed 14.8s (includes cache hits)
+scifact/finetuned: 50/462 queries, elapsed 30.3s (includes cache hits)
+scifact/finetuned: 75/462 queries, elapsed 45.7s (includes cache hits)
+scifact/finetuned: 100/462 queries, elapsed 60.8s (includes cache hits)
+scifact/finetuned: 125/462 queries, elapsed 76.3s (includes cache hits)
+scifact/finetuned: 150/462 queries, elapsed 91.7s (includes cache hits)
+scifact/finetuned: 175/462 queries, elapsed 107.0s (includes cache hits)
+scifact/finetuned: 200/462 queries, elapsed 122.4s (includes cache hits)
+scifact/finetuned: 225/462 queries, elapsed 138.3s (includes cache hits)
+scifact/finetuned: 250/462 queries, elapsed 153.5s (includes cache hits)
+scifact/finetuned: 275/462 queries, elapsed 169.1s (includes cache hits)
+scifact/finetuned: 300/462 queries, elapsed 184.0s (includes cache hits)
+scifact/finetuned: 325/462 queries, elapsed 199.9s (includes cache hits)
+scifact/finetuned: 350/462 queries, elapsed 215.7s (includes cache hits)
+scifact/finetuned: 375/462 queries, elapsed 230.9s (includes cache hits)
+scifact/finetuned: 400/462 queries, elapsed 246.8s (includes cache hits)
+scifact/finetuned: 425/462 queries, elapsed 262.6s (includes cache hits)
+scifact/finetuned: 450/462 queries, elapsed 278.3s (includes cache hits)
+scifact/finetuned: 462/462 queries, elapsed 285.8s (includes cache hits)
+  S15 BM25 + finetuned CE: val nDCG=0.7222 | test nDCG=0.6877
+  S16 Pretrained dense + finetuned CE: val nDCG=0.7209 | test nDCG=0.6865
+  S17 Fine-tuned dense + finetuned CE: val nDCG=0.7262 | test nDCG=0.6909
+  S18 BM25 + pretrained dense (RRF) + finetuned CE: val nDCG=0.7214 | test nDCG=0.6865
+  S19 BM25 + fine-tuned dense (RRF) + finetuned CE: val nDCG=0.7221 | test nDCG=0.6870
+  S20 BM25 + pretrained dense (weighted) + finetuned CE: val nDCG=0.7241 | test nDCG=0.6868
+  S21 BM25 + fine-tuned dense (weighted) + finetuned CE: val nDCG=0.7243 | test nDCG=0.6882
+scifact: best overall=S07; best hybrid=S07 (validation only)

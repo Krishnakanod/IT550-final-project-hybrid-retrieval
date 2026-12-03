@@ -1,0 +1,28 @@
+scifact final: 50/462
+scifact final: 100/462
+scifact final: 150/462
+scifact final: 200/462
+scifact final: 250/462
+scifact final: 300/462
+scifact final: 350/462
+scifact final: 400/462
+scifact final: 450/462
+
+LIVE QUERY: The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.
+1. 37480103 0.8490 Pregnancy characteristics and maternal risk of breast cancer.
+2. 13831842 0.7894 Pooled analysis of prospective cohort studies on height, weight, and breast cancer risk.
+3. 17450673 0.7266 Intrauterine environments and breast cancer risk: meta-analysis and systematic review
+4. 13765757 0.7168 Timing of menarche and first full-term birth in relation to breast cancer risk.
+5. 25973484 0.7134 Breast cancer and obesity: an update.
+6. 27123743 0.7016 Role of birthweight in the etiology of breast cancer.
+7. 16322674 0.6673 Birth Size and Breast Cancer Risk: Re-analysis of Individual Participant Data from 32 Studies
+8. 23557241 0.5993 Intrauterine factors and risk of breast cancer: a systematic review and meta-analysis of current evidence.
+9. 16098747 0.5005 Breast cancer risk factors in relation to breast density (United States)
+10. 4886637 0.4849 Diabetes, metabolic syndrome, and breast cancer: a review of the current evidence.
+{'dataset': 'scifact', 'selected_system': 'S07', 'base': 'weighted_minilm_ft', 'reranker': 'none', 'selection_complete': True, 'fusion': 'weighted', 'alpha_bm25': 0.4, 'rrf_c': None, 'index': 'HNSW', 'M': 32, 'efConstruction': 200, 'efSearch': 256, 'build_seconds': 1.7866878870000846, 'index_bytes': 9368406, 'test_ann_overlap_at100': 0.9994333333333335, 'offline_search_mean_ms': 0.7291596796536688, 'offline_search_p95_ms': 0.8275546499589836, 'latency_sample_n': 0, 'live_avg_ms': None, 'live_p95_ms': None, 'metrics': {'val': {'ndcg@10': 0.7942495435991319, 'recall@100': 0.9876543209876543, 'mrr@10': 0.7638007054673721, 'map@100': 0.7645723427916851}, 'test': {'ndcg@10': 0.754794773126187, 'recall@100': 0.9743333333333334, 'mrr@10': 0.7224761904761905, 'map@100': 0.7160252923680637}}}
+
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796282131.237726     146 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796282148.843068     146 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING:torchao.kernel.intmm:Warning: Detected no triton, on systems without Triton certain kernels will not work

@@ -1,0 +1,78 @@
+  S01 BM25: val nDCG=0.2981 | test nDCG=0.3292
+  S02 Pretrained dense: val nDCG=0.3024 | test nDCG=0.3167
+  S03 Fine-tuned dense: val nDCG=0.3814 | test nDCG=0.3582
+  S04 BM25 + pretrained dense (RRF): val nDCG=0.3281 | test nDCG=0.3557
+  S05 BM25 + fine-tuned dense (RRF): val nDCG=0.3689 | test nDCG=0.3836
+  S06 BM25 + pretrained dense (weighted): val nDCG=0.3330 | test nDCG=0.3529
+  S07 BM25 + fine-tuned dense (weighted): val nDCG=0.3931 | test nDCG=0.3906
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796239290.104802     421 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+  CE loaded: cross-encoder/ms-marco-MiniLM-L-6-v2 on cuda
+nfcorpus/pretrained: 25/647 queries, elapsed 25.7s (includes cache hits)
+nfcorpus/pretrained: 50/647 queries, elapsed 41.7s (includes cache hits)
+nfcorpus/pretrained: 75/647 queries, elapsed 57.6s (includes cache hits)
+nfcorpus/pretrained: 100/647 queries, elapsed 74.2s (includes cache hits)
+nfcorpus/pretrained: 125/647 queries, elapsed 90.7s (includes cache hits)
+nfcorpus/pretrained: 150/647 queries, elapsed 106.2s (includes cache hits)
+nfcorpus/pretrained: 175/647 queries, elapsed 124.3s (includes cache hits)
+nfcorpus/pretrained: 200/647 queries, elapsed 141.8s (includes cache hits)
+nfcorpus/pretrained: 225/647 queries, elapsed 159.2s (includes cache hits)
+nfcorpus/pretrained: 250/647 queries, elapsed 177.5s (includes cache hits)
+nfcorpus/pretrained: 275/647 queries, elapsed 194.8s (includes cache hits)
+nfcorpus/pretrained: 300/647 queries, elapsed 211.1s (includes cache hits)
+nfcorpus/pretrained: 325/647 queries, elapsed 226.1s (includes cache hits)
+nfcorpus/pretrained: 350/647 queries, elapsed 242.9s (includes cache hits)
+nfcorpus/pretrained: 375/647 queries, elapsed 259.1s (includes cache hits)
+nfcorpus/pretrained: 400/647 queries, elapsed 275.3s (includes cache hits)
+nfcorpus/pretrained: 425/647 queries, elapsed 291.0s (includes cache hits)
+nfcorpus/pretrained: 450/647 queries, elapsed 306.6s (includes cache hits)
+nfcorpus/pretrained: 475/647 queries, elapsed 323.4s (includes cache hits)
+nfcorpus/pretrained: 500/647 queries, elapsed 340.8s (includes cache hits)
+nfcorpus/pretrained: 525/647 queries, elapsed 358.4s (includes cache hits)
+nfcorpus/pretrained: 550/647 queries, elapsed 376.4s (includes cache hits)
+nfcorpus/pretrained: 575/647 queries, elapsed 394.4s (includes cache hits)
+nfcorpus/pretrained: 600/647 queries, elapsed 412.5s (includes cache hits)
+nfcorpus/pretrained: 625/647 queries, elapsed 428.6s (includes cache hits)
+nfcorpus/pretrained: 647/647 queries, elapsed 442.0s (includes cache hits)
+  S08 BM25 + pretrained CE: val nDCG=0.3129 | test nDCG=0.3509
+  S09 Pretrained dense + pretrained CE: val nDCG=0.3288 | test nDCG=0.3422
+  S10 Fine-tuned dense + pretrained CE: val nDCG=0.3390 | test nDCG=0.3624
+  S11 BM25 + pretrained dense (RRF) + pretrained CE: val nDCG=0.3280 | test nDCG=0.3524
+  S12 BM25 + fine-tuned dense (RRF) + pretrained CE: val nDCG=0.3347 | test nDCG=0.3596
+  S13 BM25 + pretrained dense (weighted) + pretrained CE: val nDCG=0.3276 | test nDCG=0.3526
+  S14 BM25 + fine-tuned dense (weighted) + pretrained CE: val nDCG=0.3381 | test nDCG=0.3602
+  CE loaded: results/checkpoints/nfcorpus_ce on cuda
+nfcorpus/finetuned: 25/647 queries, elapsed 16.3s (includes cache hits)
+nfcorpus/finetuned: 50/647 queries, elapsed 31.9s (includes cache hits)
+nfcorpus/finetuned: 75/647 queries, elapsed 47.4s (includes cache hits)
+nfcorpus/finetuned: 100/647 queries, elapsed 64.1s (includes cache hits)
+nfcorpus/finetuned: 125/647 queries, elapsed 81.0s (includes cache hits)
+nfcorpus/finetuned: 150/647 queries, elapsed 96.7s (includes cache hits)
+nfcorpus/finetuned: 175/647 queries, elapsed 114.6s (includes cache hits)
+nfcorpus/finetuned: 200/647 queries, elapsed 132.1s (includes cache hits)
+nfcorpus/finetuned: 225/647 queries, elapsed 149.7s (includes cache hits)
+nfcorpus/finetuned: 250/647 queries, elapsed 168.1s (includes cache hits)
+nfcorpus/finetuned: 275/647 queries, elapsed 185.4s (includes cache hits)
+nfcorpus/finetuned: 300/647 queries, elapsed 201.7s (includes cache hits)
+nfcorpus/finetuned: 325/647 queries, elapsed 216.7s (includes cache hits)
+nfcorpus/finetuned: 350/647 queries, elapsed 233.7s (includes cache hits)
+nfcorpus/finetuned: 375/647 queries, elapsed 249.9s (includes cache hits)
+nfcorpus/finetuned: 400/647 queries, elapsed 266.1s (includes cache hits)
+nfcorpus/finetuned: 425/647 queries, elapsed 281.8s (includes cache hits)
+nfcorpus/finetuned: 450/647 queries, elapsed 297.3s (includes cache hits)
+nfcorpus/finetuned: 475/647 queries, elapsed 314.4s (includes cache hits)
+nfcorpus/finetuned: 500/647 queries, elapsed 331.9s (includes cache hits)
+nfcorpus/finetuned: 525/647 queries, elapsed 349.5s (includes cache hits)
+nfcorpus/finetuned: 550/647 queries, elapsed 367.5s (includes cache hits)
+nfcorpus/finetuned: 575/647 queries, elapsed 385.6s (includes cache hits)
+nfcorpus/finetuned: 600/647 queries, elapsed 403.8s (includes cache hits)
+nfcorpus/finetuned: 625/647 queries, elapsed 419.9s (includes cache hits)
+nfcorpus/finetuned: 647/647 queries, elapsed 433.4s (includes cache hits)
+  S15 BM25 + finetuned CE: val nDCG=0.2458 | test nDCG=0.2790
+  S16 Pretrained dense + finetuned CE: val nDCG=0.1469 | test nDCG=0.1687
+  S17 Fine-tuned dense + finetuned CE: val nDCG=0.2118 | test nDCG=0.2241
+  S18 BM25 + pretrained dense (RRF) + finetuned CE: val nDCG=0.1616 | test nDCG=0.1928
+  S19 BM25 + fine-tuned dense (RRF) + finetuned CE: val nDCG=0.2317 | test nDCG=0.2509
+  S20 BM25 + pretrained dense (weighted) + finetuned CE: val nDCG=0.1610 | test nDCG=0.1894
+  S21 BM25 + fine-tuned dense (weighted) + finetuned CE: val nDCG=0.2287 | test nDCG=0.2428
+nfcorpus: best overall=S07; best hybrid=S07 (validation only)

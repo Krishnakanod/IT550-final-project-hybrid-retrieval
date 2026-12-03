@@ -1,0 +1,110 @@
+query_id,query,system,rank,document_id,title,relevance,judged
+PLAIN-1537,low-carb diets,S01,1,MED-4880,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",0,False
+PLAIN-1537,low-carb diets,S01,2,MED-2943,Long-term low-calorie low-protein vegan diet and endurance exercise are associated with low cardiometabolic risk.,0,False
+PLAIN-1537,low-carb diets,S01,3,MED-1714,"Long-term low-protein, low-calorie diet and endurance exercise modulate metabolic factors associated with cancer risk.",0,False
+PLAIN-1537,low-carb diets,S01,4,MED-4515,"The effect of a plant-based low-carbohydrate (""Eco-Atkins"") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.",1,True
+PLAIN-1537,low-carb diets,S01,5,MED-2458,Manipulating antioxidant intake in asthma: a randomized controlled trial.,0,False
+PLAIN-1537,low-carb diets,S02,1,MED-4515,"The effect of a plant-based low-carbohydrate (""Eco-Atkins"") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.",1,True
+PLAIN-1537,low-carb diets,S02,2,MED-4880,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",0,False
+PLAIN-1537,low-carb diets,S02,3,MED-4514,Low-carbohydrate diets and all-cause and cause-specific mortality: Two cohort Studies,1,True
+PLAIN-1537,low-carb diets,S02,4,MED-1616,Very-low-carbohydrate ketogenic diet v. low-fat diet for long-term weight loss: a meta-analysis of randomised controlled trials.,1,True
+PLAIN-1537,low-carb diets,S02,5,MED-2586,Systematic review and meta-analysis of clinical trials of the effects of low carbohydrate diets on cardiovascular risk factors.,1,True
+PLAIN-1537,low-carb diets,S07,1,MED-4880,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",0,False
+PLAIN-1537,low-carb diets,S07,2,MED-4514,Low-carbohydrate diets and all-cause and cause-specific mortality: Two cohort Studies,1,True
+PLAIN-1537,low-carb diets,S07,3,MED-4515,"The effect of a plant-based low-carbohydrate (""Eco-Atkins"") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.",1,True
+PLAIN-1537,low-carb diets,S07,4,MED-1616,Very-low-carbohydrate ketogenic diet v. low-fat diet for long-term weight loss: a meta-analysis of randomised controlled trials.,1,True
+PLAIN-1537,low-carb diets,S07,5,MED-2591,"Negative effect of a low-carbohydrate, high-protein, high-fat diet on small peripheral artery reactivity in patients with increased cardiovascular ...",1,True
+PLAIN-1537,low-carb diets,final_hnsw,1,MED-4880,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",0,False
+PLAIN-1537,low-carb diets,final_hnsw,2,MED-4514,Low-carbohydrate diets and all-cause and cause-specific mortality: Two cohort Studies,1,True
+PLAIN-1537,low-carb diets,final_hnsw,3,MED-4515,"The effect of a plant-based low-carbohydrate (""Eco-Atkins"") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.",1,True
+PLAIN-1537,low-carb diets,final_hnsw,4,MED-1616,Very-low-carbohydrate ketogenic diet v. low-fat diet for long-term weight loss: a meta-analysis of randomised controlled trials.,1,True
+PLAIN-1537,low-carb diets,final_hnsw,5,MED-2591,"Negative effect of a low-carbohydrate, high-protein, high-fat diet on small peripheral artery reactivity in patients with increased cardiovascular ...",1,True
+PLAIN-924,cocaine,S01,1,MED-3044,Cue-induced cocaine craving: neuroanatomical specificity for drug users and drug stimuli.,1,True
+PLAIN-924,cocaine,S02,1,MED-3044,Cue-induced cocaine craving: neuroanatomical specificity for drug users and drug stimuli.,1,True
+PLAIN-924,cocaine,S02,2,MED-3054,Does food addiction exist? A phenomenological discussion based on the psychiatric classification of substance-related disorders and addiction.,1,True
+PLAIN-924,cocaine,S02,3,MED-3055,Food and drug reward: overlapping circuits in human obesity and addiction.,1,True
+PLAIN-924,cocaine,S02,4,MED-3052,Obesity and addiction: neurobiological overlaps.,1,True
+PLAIN-924,cocaine,S02,5,MED-4790,The risks of copper toxicity contributing to cognitive decline in the aging population and to Alzheimer's disease.,0,False
+PLAIN-924,cocaine,S07,1,MED-3044,Cue-induced cocaine craving: neuroanatomical specificity for drug users and drug stimuli.,1,True
+PLAIN-924,cocaine,S07,2,MED-4720,Opiate receptor: demonstration in nervous tissue.,0,False
+PLAIN-924,cocaine,S07,3,MED-3054,Does food addiction exist? A phenomenological discussion based on the psychiatric classification of substance-related disorders and addiction.,1,True
+PLAIN-924,cocaine,S07,4,MED-3544,Contribution of monoamine oxidase (MAO) inhibition to tobacco and alcohol addiction.,1,True
+PLAIN-924,cocaine,S07,5,MED-2173,MPTP: an industrial chemical and contaminant of illicit narcotics stimulates a new era in research on Parkinson's disease.,0,False
+PLAIN-924,cocaine,final_hnsw,1,MED-3044,Cue-induced cocaine craving: neuroanatomical specificity for drug users and drug stimuli.,1,True
+PLAIN-924,cocaine,final_hnsw,2,MED-4720,Opiate receptor: demonstration in nervous tissue.,0,False
+PLAIN-924,cocaine,final_hnsw,3,MED-3054,Does food addiction exist? A phenomenological discussion based on the psychiatric classification of substance-related disorders and addiction.,1,True
+PLAIN-924,cocaine,final_hnsw,4,MED-3544,Contribution of monoamine oxidase (MAO) inhibition to tobacco and alcohol addiction.,1,True
+PLAIN-924,cocaine,final_hnsw,5,MED-2173,MPTP: an industrial chemical and contaminant of illicit narcotics stimulates a new era in research on Parkinson's disease.,0,False
+PLAIN-882,Chernobyl,S01,1,MED-3622,Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident.,1,True
+PLAIN-882,Chernobyl,S01,2,MED-3632,An unexpected mortality increase in the United States follows arrival of the radioactive plume from Fukushima: is there a correlation?,1,True
+PLAIN-882,Chernobyl,S02,1,MED-3632,An unexpected mortality increase in the United States follows arrival of the radioactive plume from Fukushima: is there a correlation?,1,True
+PLAIN-882,Chernobyl,S02,2,MED-3636,Death by polonium-210: lessons learned from the murder of former Soviet spy Alexander Litvinenko.,1,True
+PLAIN-882,Chernobyl,S02,3,MED-3630,Radioactive fallout in the United States due to the Fukushima nuclear plant accident.,1,True
+PLAIN-882,Chernobyl,S02,4,MED-3622,Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident.,1,True
+PLAIN-882,Chernobyl,S02,5,MED-3635,"Wet deposition of fission-product isotopes to North America from the Fukushima Dai-ichi incident, March 2011.",1,True
+PLAIN-882,Chernobyl,S07,1,MED-3622,Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident.,1,True
+PLAIN-882,Chernobyl,S07,2,MED-3632,An unexpected mortality increase in the United States follows arrival of the radioactive plume from Fukushima: is there a correlation?,1,True
+PLAIN-882,Chernobyl,S07,3,MED-3635,"Wet deposition of fission-product isotopes to North America from the Fukushima Dai-ichi incident, March 2011.",1,True
+PLAIN-882,Chernobyl,S07,4,MED-3630,Radioactive fallout in the United States due to the Fukushima nuclear plant accident.,1,True
+PLAIN-882,Chernobyl,S07,5,MED-3636,Death by polonium-210: lessons learned from the murder of former Soviet spy Alexander Litvinenko.,1,True
+PLAIN-882,Chernobyl,final_hnsw,1,MED-3622,Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident.,1,True
+PLAIN-882,Chernobyl,final_hnsw,2,MED-3632,An unexpected mortality increase in the United States follows arrival of the radioactive plume from Fukushima: is there a correlation?,1,True
+PLAIN-882,Chernobyl,final_hnsw,3,MED-3635,"Wet deposition of fission-product isotopes to North America from the Fukushima Dai-ichi incident, March 2011.",1,True
+PLAIN-882,Chernobyl,final_hnsw,4,MED-3630,Radioactive fallout in the United States due to the Fukushima nuclear plant accident.,1,True
+PLAIN-882,Chernobyl,final_hnsw,5,MED-3636,Death by polonium-210: lessons learned from the murder of former Soviet spy Alexander Litvinenko.,1,True
+PLAIN-1288,grapes,S01,1,MED-2668,Concord grape juice supplementation and neurocognitive function in human aging.,1,True
+PLAIN-1288,grapes,S01,2,MED-2669,Concord grape juice supplementation improves memory function in older adults with mild cognitive impairment.,1,True
+PLAIN-1288,grapes,S01,3,MED-1538,A premeal snack of raisins decreases mealtime food intake more than grapes in young children.,1,True
+PLAIN-1288,grapes,S01,4,MED-2083,"Grape juice, but not orange juice or grapefruit juice, inhibits human platelet aggregation.",0,False
+PLAIN-1288,grapes,S01,5,MED-5065,Anthocyanin-rich grape extract blocks breast cell DNA damage.,1,True
+PLAIN-1288,grapes,S02,1,MED-3200,Prospective study of grapefruit intake and risk of breast cancer in postmenopausal women: the Multiethnic Cohort Study,0,False
+PLAIN-1288,grapes,S02,2,MED-398,The grapefruit: an old wine in a new glass? Metabolic and cardiovascular perspectives,0,False
+PLAIN-1288,grapes,S02,3,MED-3207,The grapefruit: an old wine in a new glass? Metabolic and cardiovascular perspectives,0,False
+PLAIN-1288,grapes,S02,4,MED-3210,"The effects of daily consumption of grapefruit on body weight, lipids, and blood pressure in healthy, overweight adults.",0,False
+PLAIN-1288,grapes,S02,5,MED-2083,"Grape juice, but not orange juice or grapefruit juice, inhibits human platelet aggregation.",0,False
+PLAIN-1288,grapes,S07,1,MED-2668,Concord grape juice supplementation and neurocognitive function in human aging.,1,True
+PLAIN-1288,grapes,S07,2,MED-2669,Concord grape juice supplementation improves memory function in older adults with mild cognitive impairment.,1,True
+PLAIN-1288,grapes,S07,3,MED-2083,"Grape juice, but not orange juice or grapefruit juice, inhibits human platelet aggregation.",0,False
+PLAIN-1288,grapes,S07,4,MED-5065,Anthocyanin-rich grape extract blocks breast cell DNA damage.,1,True
+PLAIN-1288,grapes,S07,5,MED-1538,A premeal snack of raisins decreases mealtime food intake more than grapes in young children.,1,True
+PLAIN-1288,grapes,final_hnsw,1,MED-2668,Concord grape juice supplementation and neurocognitive function in human aging.,1,True
+PLAIN-1288,grapes,final_hnsw,2,MED-2669,Concord grape juice supplementation improves memory function in older adults with mild cognitive impairment.,1,True
+PLAIN-1288,grapes,final_hnsw,3,MED-2083,"Grape juice, but not orange juice or grapefruit juice, inhibits human platelet aggregation.",0,False
+PLAIN-1288,grapes,final_hnsw,4,MED-5065,Anthocyanin-rich grape extract blocks breast cell DNA damage.,1,True
+PLAIN-1288,grapes,final_hnsw,5,MED-1538,A premeal snack of raisins decreases mealtime food intake more than grapes in young children.,1,True
+PLAIN-1473,kohlrabi,S01,1,MED-4455,"Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal...",1,True
+PLAIN-1473,kohlrabi,S02,1,MED-3947,Hibiscus anthocyanins rich extract-induced apoptotic cell death in human promyelocytic leukemia cells.,0,False
+PLAIN-1473,kohlrabi,S02,2,MED-4660,Variability of iodine content in common commercially available edible seaweeds.,0,False
+PLAIN-1473,kohlrabi,S02,3,MED-3441,Marine edible algae as disease preventers.,0,False
+PLAIN-1473,kohlrabi,S02,4,MED-3447,Seaweed prevents breast cancer?,0,False
+PLAIN-1473,kohlrabi,S02,5,MED-5024,Disseminated chlorellosis in a dog.,0,False
+PLAIN-1473,kohlrabi,S07,1,MED-4455,"Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal...",1,True
+PLAIN-1473,kohlrabi,S07,2,MED-4664,Iodine toxicity from soy milk and seaweed ingestion is associated with serious thyroid dysfunction.,0,False
+PLAIN-1473,kohlrabi,S07,3,MED-3447,Seaweed prevents breast cancer?,0,False
+PLAIN-1473,kohlrabi,S07,4,MED-3947,Hibiscus anthocyanins rich extract-induced apoptotic cell death in human promyelocytic leukemia cells.,0,False
+PLAIN-1473,kohlrabi,S07,5,MED-5173,Acute rhabdomyolysis caused by Spirulina (Arthrospira platensis).,0,False
+PLAIN-1473,kohlrabi,final_hnsw,1,MED-4455,"Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal...",1,True
+PLAIN-1473,kohlrabi,final_hnsw,2,MED-4664,Iodine toxicity from soy milk and seaweed ingestion is associated with serious thyroid dysfunction.,0,False
+PLAIN-1473,kohlrabi,final_hnsw,3,MED-3447,Seaweed prevents breast cancer?,0,False
+PLAIN-1473,kohlrabi,final_hnsw,4,MED-3947,Hibiscus anthocyanins rich extract-induced apoptotic cell death in human promyelocytic leukemia cells.,0,False
+PLAIN-1473,kohlrabi,final_hnsw,5,MED-5173,Acute rhabdomyolysis caused by Spirulina (Arthrospira platensis).,0,False
+PLAIN-2081,shelf life,S01,1,MED-4303,Oxidative stability and shelf-life evaluation of selected culinary oils.,1,True
+PLAIN-2081,shelf life,S01,2,MED-1182,Fruit and Soil Quality of Organic and Conventional Strawberry Agroecosystems,0,False
+PLAIN-2081,shelf life,S01,3,MED-2700,The effect of blood removal on oxidation and shelf life of broiler breast meat.,0,False
+PLAIN-2081,shelf life,S01,4,MED-2671,Microbiology of fresh and restructured lamb meat: a review.,0,False
+PLAIN-2081,shelf life,S01,5,MED-2074,Modifying the processing and handling of frozen broccoli for increased sulforaphane formation.,0,False
+PLAIN-2081,shelf life,S02,1,MED-1378,Longevity and diet. Myth or pragmatism?,0,False
+PLAIN-2081,shelf life,S02,2,MED-2422,A statistical regression model for the estimation of acrylamide concentrations in French fries for excess lifetime cancer risk assessment.,0,False
+PLAIN-2081,shelf life,S02,3,MED-2510,Comparative and meta-analytic insights into life extension via dietary restriction.,0,False
+PLAIN-2081,shelf life,S02,4,MED-4715,"Effects of date ( Phoenix dactylifera L., Medjool or Hallawi Variety) consumption by healthy subjects on serum glucose and lipid levels and on seru...",0,False
+PLAIN-2081,shelf life,S02,5,MED-1433,Dietary Advanced Glycation End Products and Aging,0,False
+PLAIN-2081,shelf life,S07,1,MED-4303,Oxidative stability and shelf-life evaluation of selected culinary oils.,1,True
+PLAIN-2081,shelf life,S07,2,MED-2671,Microbiology of fresh and restructured lamb meat: a review.,0,False
+PLAIN-2081,shelf life,S07,3,MED-2510,Comparative and meta-analytic insights into life extension via dietary restriction.,0,False
+PLAIN-2081,shelf life,S07,4,MED-1182,Fruit and Soil Quality of Organic and Conventional Strawberry Agroecosystems,0,False
+PLAIN-2081,shelf life,S07,5,MED-1378,Longevity and diet. Myth or pragmatism?,0,False
+PLAIN-2081,shelf life,final_hnsw,1,MED-4303,Oxidative stability and shelf-life evaluation of selected culinary oils.,1,True
+PLAIN-2081,shelf life,final_hnsw,2,MED-2671,Microbiology of fresh and restructured lamb meat: a review.,0,False
+PLAIN-2081,shelf life,final_hnsw,3,MED-2510,Comparative and meta-analytic insights into life extension via dietary restriction.,0,False
+PLAIN-2081,shelf life,final_hnsw,4,MED-1182,Fruit and Soil Quality of Organic and Conventional Strawberry Agroecosystems,0,False
+PLAIN-2081,shelf life,final_hnsw,5,MED-1378,Longevity and diet. Myth or pragmatism?,0,False

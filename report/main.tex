@@ -1,0 +1,3194 @@
+
+\documentclass[12pt,a4paper]{report}
+
+% =====================================================
+% Packages and formatting
+% =====================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{pdflscape}
+\usepackage{caption}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+
+\definecolor{navy}{RGB}{32,55,80}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=navy,
+    urlcolor=blue
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{IT550 -- Information Retrieval}
+\fancyhead[R]{Project Report}
+\fancyfoot[C]{\thepage}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!5}
+}
+
+% =====================================================
+% Student details
+% =====================================================
+
+\newcommand{\studentname}{Krishna Kanodia}
+\newcommand{\rollnumber}{202301038}
+\newcommand{\institute}{Dhirubhai Ambani University (Formerly DAIICT)}
+\newcommand{\instructor}{Prof. Sandip Modha}
+
+% =====================================================
+% Figure placeholders
+%
+% Place the corresponding images inside figures/.
+% Missing images are replaced by a labelled box.
+% =====================================================
+
+\newcommand{\reportfigure}[3]{%
+    \begin{figure}[!htbp]
+        \centering
+        \IfFileExists{figures/#1}{%
+            \includegraphics[
+                width=0.95\textwidth,
+                height=0.45\textheight,
+                keepaspectratio
+            ]{figures/#1}%
+        }{%
+            \fbox{%
+                \begin{minipage}[c][5cm][c]{0.88\textwidth}
+                    \centering
+                    \textbf{Figure Placeholder}\\[0.4cm]
+                    #2\\[0.4cm]
+                    \small
+                    \texttt{\detokenize{#1}}
+                \end{minipage}
+            }%
+        }
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+  {\normalfont\huge\bfseries}
+  {}
+  {0pt}
+  {}
+
+\titlespacing*{\chapter}
+  {15pt}    % Left margin
+  {5pt}    % Space before chapter title
+  {15pt}   % Space after chapter title
+\begin{document}
+
+% =====================================================
+% Title page
+% =====================================================
+
+\begin{titlepage}
+\centering
+
+\vspace*{1cm}
+
+{\Large\textbf{\institute}}\\[0.5cm]
+
+{\large B.Tech Information and Communication Technology}\\
+{\large Semester VII}\\[1.5cm]
+
+{\Large IT550 -- Information Retrieval}\\[1cm]
+
+\rule{\textwidth}{0.6pt}\\[0.5cm]
+
+{\Huge\bfseries
+A Comparative Study of Lexical, Dense and
+Hybrid Information Retrieval Systems
+}\\[0.6cm]
+
+{\Large
+Evaluation on SciFact and NFCorpus with
+Cross-Encoder Re-ranking and FAISS
+}\\[0.6cm]
+
+\rule{\textwidth}{0.6pt}
+
+\vfill
+
+\begin{tabular}{ll}
+\textbf{Submitted by:} & \studentname\\
+\textbf{Roll Number:} & \rollnumber\\
+\textbf{Under Guidance of: } & \instructor\\
+\textbf{Academic Year:} & 2026--2027
+\end{tabular}
+
+\vfill
+
+December 2026
+
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% =====================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+In this project, I investigated how traditional lexical
+retrieval and neural retrieval methods perform individually
+and when combined into a hybrid information retrieval
+system.
+
+The experiments were performed on SciFact and NFCorpus,
+two datasets from the BEIR benchmark with different
+retrieval requirements. BM25 was implemented as the
+lexical retrieval baseline, while all-MiniLM-L6-v2 was
+used for dense retrieval. The bi-encoder and cross-encoder
+were fine-tuned using dataset-specific relevance judgments.
+
+Different training budgets were investigated by varying
+the number of training queries, positive query-document
+pairs and training epochs. This was done to understand
+whether limited training data affected the performance
+of the neural retrieval models.
+
+Reciprocal Rank Fusion and weighted score fusion were
+used to combine the lexical and dense rankings.
+The effect of re-ranking was investigated using both
+pretrained and fine-tuned cross-encoders.
+
+21 retrieval configurations were considered
+for each dataset. The configurations were evaluated
+using nDCG@10, Recall@100, MRR@10 and MAP@100 on
+validation and test queries.
+
+
+
+An interesting observation was that cross-encoder
+re-ranking did not necessarily improve an already strong
+hybrid ranking. The validation-based system selection
+therefore retained the hybrid configuration without
+cross-encoder re-ranking on both datasets.The selected pipeline was implemented using FAISS HNSW for approximate vector retrieval.
+
+\textbf{Keywords:} BM25, Information Retrieval,
+Dense Retrieval, Bi-Encoder, Cross-Encoder,
+Hybrid Fusion, BEIR, FAISS.
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================
+\chapter{Introduction}
+
+\section{Motivation}
+
+Information retrieval is the process of finding documents
+that satisfy a user's information need. A traditional
+retrieval system usually compares the words in a query
+with the words present in the document collection.
+
+BM25 is a widely used example of this approach.
+It performs well when relevant documents contain
+important terms from the query. However, a relevant
+document may express the same information using
+different vocabulary.
+
+For example, a query containing the words ``heart attack''
+may be relevant to a document discussing ``myocardial
+infarction''. A lexical retrieval system may not
+identify this relationship when there is insufficient
+term overlap.
+
+Dense retrieval attempts to overcome this limitation
+by representing queries and documents as numerical
+vectors. Similarity between these vectors can help
+identify documents that are semantically related
+to the query.
+
+This project brings these implementations together.
+Instead of assuming that the pipeline containing
+the largest number of components would perform best,
+I evaluated each component and selected the final
+architecture using experimental results.
+
+\section{Problem Statement}
+
+To determine whether combining lexical and semantic
+retrieval provides better retrieval effectiveness
+than using either approach independently.
+
+The project also investigates whether domain-specific
+fine-tuning and cross-encoder re-ranking provide
+additional improvements.
+
+Finally, the selected retrieval system is implemented
+using an approximate vector search index.
+
+\section{Objectives}
+
+The objectives of the project are:
+
+\begin{enumerate}
+    \item Establish BM25 as a traditional retrieval baseline.
+    \item Evaluate a pretrained dense retrieval model.
+    \item Fine-tune the bi-encoder using training relevance
+    judgments.
+    \item Compare the effect of different training-data
+    sizes and training epochs.
+    \item Compare reciprocal rank fusion and weighted fusion.
+    \item Evaluate pretrained and fine-tuned cross-encoders.
+    \item Compare the complete retrieval configurations.
+    \item Identify the strengths and limitations of each
+    component.
+    \item Select a final system using validation performance.
+    \item Implement the selected system using FAISS HNSW.
+    \item Test the final pipeline using benchmark queries,
+    custom queries and edge-case inputs.
+\end{enumerate}
+
+% =====================================================
+\chapter{Theoretical Background}
+
+\section{BM25}
+
+BM25 is a probabilistic lexical retrieval function
+that considers term frequency, inverse document
+frequency and document length \cite{bm25}.
+
+The BM25 score is calculated as
+
+\begin{equation}
+S_{\mathrm{BM25}}(q,d)=
+\sum_{t\in q}
+IDF(t)
+\frac{f(t,d)(k_1+1)}
+{f(t,d)+k_1
+\left(1-b+b\frac{|d|}{\mathrm{avgdl}}\right)}.
+\end{equation}
+
+The inverse document frequency is
+
+\begin{equation}
+IDF(t)=
+\log\left(
+1+\frac{N-df(t)+0.5}{df(t)+0.5}
+\right).
+\end{equation}
+
+Here, $f(t,d)$ represents the frequency of a term
+in a document, $df(t)$ represents document frequency,
+and $N$ is the total number of documents.
+
+The parameter $k_1$ controls term-frequency saturation,
+while $b$ controls document-length normalization.
+
+BM25 is particularly useful when the query contains
+specific or exact terms, other important keywords.
+
+\section{Dense Retrieval}
+
+Dense retrieval uses a neural encoder to represent
+queries and documents in a common vector space.
+
+For a query $q$ and document $d$,
+
+\begin{equation}
+\mathbf{q}=E_{\theta}(q),\qquad
+\mathbf{d}=E_{\theta}(d).
+\end{equation}
+
+Their similarity is calculated using cosine similarity:
+
+\begin{equation}
+S_{\mathrm{dense}}(q,d)=
+\frac{\mathbf{q}^{T}\mathbf{d}}
+{\|\mathbf{q}\|_2\|\mathbf{d}\|_2}.
+\end{equation}
+
+In this project, all-MiniLM-L6-v2 is used as the
+sentence transformer. It produces embeddings of
+dimension 384.
+
+Since the embeddings are normalized, cosine similarity
+can be calculated directly using the inner product.
+
+The main advantage of this architecture is that the
+document embeddings can be computed offline.
+
+\section{Bi-Encoder Fine-Tuning}
+
+The pretrained model is not specifically trained
+for the relevance requirements of SciFact or NFCorpus.
+
+To adapt the embedding space, I constructed positive
+query-document pairs from the training relevance
+judgments.
+
+The training objective is based on Multiple Negatives
+Ranking Loss. The positive document corresponding
+to a query should receive a higher similarity score
+than the other documents in the batch.
+
+\begin{equation}
+s_{ij}=20\cdot
+\cos(E_{\theta}(q_i),E_{\theta}(d_j)).
+\end{equation}
+
+\begin{equation}
+\mathcal{L}_{\mathrm{MNRL}}=
+-\frac{1}{B}
+\sum_{i=1}^{B}
+\log
+\frac{\exp(s_{ii})}
+{\sum_{j\in A_i}\exp(s_{ij})}.
+\end{equation}
+
+The set $A_i$ contains the allowed candidates for
+query $i$. Known relevant documents other than the
+designated positive are masked from the negative set.
+
+This reduces the possibility of treating another
+known relevant document as a negative example.
+
+However, incomplete relevance judgments may still
+result in false negatives.
+
+\section{Reciprocal Rank Fusion}
+
+Reciprocal Rank Fusion combines the rank positions
+from different retrieval systems \cite{rrf}.
+
+\begin{equation}
+S_{\mathrm{RRF}}(d)=
+\sum_{r\in R}
+\frac{1}{c+\operatorname{rank}_{r}(d)}.
+\end{equation}
+
+A document that does not appear in one of the
+rankings receives no contribution from that ranking.
+
+The advantage of RRF is that it does not require
+the original retrieval scores to have the same scale.
+
+The main comparison uses $c=60$.
+
+\section{Weighted Score Fusion}
+
+BM25 scores and dense cosine similarity scores are
+not directly comparable. Therefore, min-max
+normalization is applied separately to the candidate
+scores returned by each retriever.
+
+\begin{equation}
+S'(d)=
+\frac{S(d)-S_{\min}}
+{S_{\max}-S_{\min}}.
+\end{equation}
+
+The final score is
+
+\begin{equation}
+S_{\mathrm{hybrid}}(d)=
+\alpha S'_{\mathrm{BM25}}(d)
++(1-\alpha)S'_{\mathrm{dense}}(d).
+\end{equation}
+
+A missing document contributes zero for the
+corresponding retriever.
+
+In this implementation, $\alpha$ is the BM25 weight.
+For example, $\alpha=0.4$ assigns 40\% of the
+normalized score weight to BM25 and 60\% to dense
+retrieval.
+
+\section{Cross-Encoder}
+
+A cross-encoder processes the query and document
+together instead of encoding them independently.
+
+\begin{equation}
+S_{\mathrm{CE}}(q,d)=f_{\phi}([q;d]).
+\end{equation}
+
+Joint processing allows the transformer to model
+interactions between query and document tokens.
+
+The disadvantage is that a separate model forward
+pass is required for every query-document pair.
+
+Therefore, the cross-encoder is used to re-rank
+documents returned by a first-stage retrieval system.
+
+The pretrained model used in this project is
+
+\begin{center}
+\texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}.
+\end{center}
+
+Fine-tuning uses binary cross-entropy with logits:
+
+\begin{equation}
+\mathcal{L}_{\mathrm{BCE}}=
+-\frac{1}{N}
+\sum_{i=1}^{N}
+\left[
+y_i\log p_i+
+(1-y_i)\log(1-p_i)
+\right],
+\end{equation}
+
+where $p_i=\sigma(z_i)$.
+
+Positive relevance grades are mapped to label 1,
+while sampled negatives are assigned label 0.
+
+\section{FAISS and HNSW}
+
+FAISS is a library for vector similarity search
+\cite{faiss}.
+
+HNSW organizes vectors into a hierarchical graph
+structure \cite{hnsw}. Instead of comparing the
+query with every vector, the graph is explored
+to find approximate nearest neighbours.
+
+HNSW is introduced only after selecting the strongest
+retrieval configuration. This keeps the initial
+effectiveness comparison independent of approximate
+search errors.
+
+% =====================================================
+\chapter{Dataset Description}
+
+\section{BEIR Benchmark}
+
+BEIR is a collection of information retrieval
+benchmarks covering different domains and tasks
+\cite{beir}.
+
+SciFact and NFCorpus were selected because they
+provide two different retrieval scenarios.
+
+\section{SciFact}
+
+SciFact contains scientific claims and scientific
+abstracts \cite{scifact}.
+
+The retrieval task is to identify documents that
+provide evidence related to a scientific claim.
+
+An actual example from the dataset-loading output is:
+
+\begin{quote}
+0-dimensional biomaterials show inductive properties.
+\end{quote}
+
+One judged relevant document is titled:
+
+\begin{quote}
+New opportunities: the use of nanotechnologies to
+manipulate and track stem cells.
+\end{quote}
+
+The example illustrates that the wording of a claim
+may differ from the wording used in the relevant
+scientific abstract.
+
+\section{NFCorpus}
+
+NFCorpus is a biomedical information retrieval dataset
+containing health-related queries and scientific
+documents \cite{nfcorpus}.
+
+An actual example query from the dataset is:
+
+\begin{quote}
+deafness
+\end{quote}
+
+Such a short query may have several interpretations
+and many relevant documents.
+
+Unlike SciFact, NFCorpus includes different positive
+relevance grades.
+
+\section{Dataset Statistics}
+
+\begin{table}[H]
+\centering
+\caption{Statistics of the datasets used in the project}
+\begin{tabular}{lrr}
+\toprule
+Characteristic & SciFact & NFCorpus\\
+\midrule
+Documents & 5183 & 3633\\
+Average document length (words) & 215 & 234\\
+Total queries & 1109 & 3237\\
+Training queries & 647 & 2590\\
+Validation queries & 162 & 324\\
+Test queries & 300 & 323\\
+Mean relevant documents per test query & 1.13 & 38.19\\
+Positive relevance grades & 1 & 1,2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dataset Splitting}
+
+The SciFact training queries were divided into
+training and validation partitions using a
+20\% validation holdout and random seed 42.
+
+The original test partition was retained.
+
+For NFCorpus, the available training, development
+and test partitions were used.
+
+Only training relevance judgments were used to
+construct model-training examples.
+
+Validation queries were used for checkpoint
+selection and fusion parameter tuning. Test
+queries were used for reporting retrieval
+effectiveness.
+
+The dataset partitions were retained across the
+different training budgets so that changes in
+retrieval performance could be compared on the
+same evaluation queries.
+
+% =====================================================
+\chapter{System Architecture and Methodology}
+
+\section{Overall Experimental Pipeline}
+
+\reportfigure
+{experimental_architecture.png}
+{General hybrid retrieval architecture}
+{fig:experimental_architecture}
+
+\section{Document Preparation}
+
+Document titles and text were combined to form
+the document representation.
+
+For BM25, tokenization, lowercasing, stop-word
+removal and Porter stemming were used.
+
+For the neural models, the corresponding model
+tokenizer was used with a maximum sequence
+length of 256 tokens.
+
+The entire corpus was indexed, while query
+partitions were kept separate.
+
+\section{Experimental Design}
+
+Seven first-stage systems were evaluated:
+
+\begin{enumerate}
+    \item BM25.
+    \item Pretrained dense retrieval.
+    \item Fine-tuned dense retrieval.
+    \item BM25 and pretrained dense using RRF.
+    \item BM25 and fine-tuned dense using RRF.
+    \item BM25 and pretrained dense using weighted fusion.
+    \item BM25 and fine-tuned dense using weighted fusion.
+\end{enumerate}
+
+Each system was evaluated without a cross-encoder,
+with a pretrained cross-encoder and with a fine-tuned
+cross-encoder.
+
+42 dataset-system combinations constitute a complete
+comparison for a given training setting.
+
+The same system identifiers were retained when comparing
+different training budgets.
+
+Initially, the training procedure used a restricted
+number of queries and positive pairs. The restrictions
+were then removed to investigate the contribution of
+additional relevance supervision.
+
+Different epoch budgets were also considered for the
+neural models. The purpose was to determine whether
+the initial retrieval performance was limited by
+training coverage, optimization or the retrieval
+architecture itself.
+
+The larger training experiments were executed on Kaggle
+using independent GPU processes. Separate experimental
+directories were maintained to preserve the results
+and checkpoints of each training configuration.
+
+
+% =====================================================
+\chapter{Experimental Setup}
+
+\section{Parameters}
+
+\begin{table}[H]
+\centering
+\caption{BM25 configuration}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value\\
+\midrule
+$k_1$ & 1.2\\
+$b$ & 0.75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bi-encoder training configuration}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value\\
+\midrule
+Model & all-MiniLM-L6-v2\\
+Embedding dimension & 384\\
+Maximum sequence length & 256\\
+Similarity & Cosine similarity\\
+Loss & Masked in-batch MNRL\\
+Learning rate & $2\times10^{-5}$\\
+Batch size & 16\\
+Epoch budgets & 2 and 5\\
+Warm-up fraction & 0.1\\
+Training queries & Restricted / All\\
+Positive pairs per query & Maximum 2 / All\\
+Random seed & 42\\
+Checkpoint criterion & Validation nDCG@10\\
+Search method & NumPy exact similarity\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The restricted training setting used a maximum of
+800 training queries and two positive documents per
+query.
+
+For NFCorpus, an intermediate experiment used all
+training queries while retaining the limit of two
+positive documents per query.
+
+The full-data experiments removed both restrictions
+and used the available positive relevance judgments
+from the training partition.
+
+The purpose of evaluating different data sizes at
+the same epoch budget was to investigate the
+effect of increasing relevance supervision.
+
+\section{Cross-Encoder Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Cross-encoder training configuration}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value\\
+\midrule
+Model & ms-marco-MiniLM-L-6-v2\\
+Loss & BCEWithLogits\\
+Learning rate & $5\times10^{-6}$\\
+Batch size & 16\\
+Maximum sequence length & 256\\
+Initial epoch budget & 1\\
+Warm-up fraction & 0.1\\
+Training queries & Restricted / All\\
+Positive pairs per query & Maximum 2 / All\\
+Requested hard negatives per positive & 2\\
+Random negatives per positive & 1\\
+Re-ranking depth & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cross-encoder training procedure was evaluated
+using both restricted and unrestricted training
+data. Larger training budgets were considered
+because the initial results suggested that limited
+domain-specific training coverage might affect
+re-ranking performance.
+
+The term full-data training refers only to the
+training partition. Validation and test relevance
+judgments were not used to construct training
+examples.
+
+\section{Fusion Parameters}
+
+Weighted fusion was evaluated for
+
+\[
+\alpha\in\{0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9\}.
+\]
+
+The RRF sensitivity analysis used
+
+\[
+c\in\{10,30,60,100\}.
+\]
+
+The weighted fusion parameter was selected using
+validation nDCG@10.
+
+The main RRF comparison retained the fixed value
+$c=60$.
+
+\section{Evaluation Metrics}
+
+\subsection{nDCG@10}
+
+The implementation uses linear relevance gain:
+
+\begin{equation}
+DCG@k=\sum_{i=1}^{k}
+\frac{rel_i}{\log_2(i+1)}.
+\end{equation}
+
+\begin{equation}
+nDCG@k=\frac{DCG@k}{IDCG@k}.
+\end{equation}
+
+This is the primary metric used for system selection.
+
+\subsection{Recall@100}
+
+\begin{equation}
+Recall@100=
+\frac{|\mathrm{Retrieved}_{100}\cap R_q|}
+{|R_q|}.
+\end{equation}
+
+Recall measures the proportion of judged relevant
+documents contained in the retrieved candidates.
+
+\subsection{MRR@10}
+
+\begin{equation}
+MRR@10=
+\frac{1}{|Q|}
+\sum_{q\in Q}\frac{1}{rank_q}.
+\end{equation}
+
+The reciprocal rank is zero when no relevant
+document occurs within the first ten ranks.
+
+\subsection{MAP@100}
+
+\begin{equation}
+AP@100(q)=
+\frac{1}{|R_q|}
+\sum_{i=1}^{100}P@i\cdot\mathbf{1}(rel_i>0).
+\end{equation}
+
+\begin{equation}
+MAP@100=
+\frac{1}{|Q|}
+\sum_{q\in Q}AP@100(q).
+\end{equation}
+
+The denominator is the total number of judged
+relevant documents for the query.
+
+% =====================================================
+\chapter{BM25 and Dense Retrieval Experiments}
+
+\section{BM25 Results}
+
+\begin{table}[H]
+\centering
+\caption{BM25 evaluation results}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Split & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & Validation & 0.7238 & 0.9568 & 0.6943 & 0.6928\\
+SciFact & Test & 0.6918 & 0.9309 & 0.6528 & 0.6466\\
+NFCorpus & Validation & 0.2981 & 0.2257 & 0.4934 & 0.1203\\
+NFCorpus & Test & 0.3292 & 0.2487 & 0.5312 & 0.1470\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+BM25 performed well on SciFact. In particular,
+its Recall@100 of 0.9309 shows that most judged
+relevant documents were present within the
+retrieved candidates.
+
+On NFCorpus, Recall@100 was considerably lower.
+
+One possible explanation is that biomedical
+documents may use specialized vocabulary that
+differs from the user's query.
+
+\section{Pretrained Dense Retrieval Results}
+
+\begin{table}[H]
+\centering
+\caption{Pretrained dense retrieval evaluation}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Split & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & Validation & 0.6945 & 0.9475 & 0.6626 & 0.6626\\
+SciFact & Test & 0.6451 & 0.9250 & 0.6047 & 0.6031\\
+NFCorpus & Validation & 0.3024 & 0.3030 & 0.5074 & 0.1320\\
+NFCorpus & Test & 0.3167 & 0.3115 & 0.5077 & 0.1428\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I initially expected the dense retriever to
+perform better than BM25 because it uses semantic
+information.
+
+However, the pretrained dense model obtained
+lower test nDCG@10 on both datasets.
+
+On NFCorpus, dense retrieval improved Recall@100
+from 0.2487 to 0.3115. This suggested that it
+could retrieve relevant documents that were
+difficult to obtain using lexical matching alone.
+
+This observation motivated the hybrid retrieval
+experiments.
+
+\section{Restricted Bi-Encoder Training}
+
+\begin{table}[H]
+\centering
+\caption{Restricted bi-encoder training budgets}
+\begin{tabular}{lrr}
+\toprule
+Parameter & SciFact & NFCorpus\\
+\midrule
+Available training queries & 647 & 2590\\
+Used training queries & 647 & 800\\
+Positive training pairs & 716 & 1538\\
+Epochs & 2 & 2\\
+Selected epoch & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Training loss and validation nDCG with restricted data}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Epoch & Training loss & Validation nDCG\\
+\midrule
+SciFact & 1 & 0.1853 & 0.7122\\
+SciFact & 2 & 0.0909 & 0.7291\\
+NFCorpus & 1 & 2.2726 & 0.3026\\
+NFCorpus & 2 & 1.9222 & 0.3080\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\reportfigure
+{restricted_dense_loss.png}
+{Bi-encoder training losses with restricted training data}
+{fig:restricted_dense_loss}
+
+The training loss decreased on both datasets.
+
+SciFact also showed a noticeable improvement
+in validation nDCG, whereas the improvement
+on NFCorpus was relatively small.
+
+The absolute loss values should not be directly
+compared across datasets because the training
+examples and in-batch negative composition differ.
+
+\section{Fine-Tuned Dense Retrieval}
+
+\begin{table}[H]
+\centering
+\caption{Fine-tuned dense retrieval with restricted training}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Split & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & Validation & 0.7291 & 0.9722 & 0.6945 & 0.6914\\
+SciFact & Test & 0.6803 & 0.9433 & 0.6336 & 0.6317\\
+NFCorpus & Validation & 0.3080 & 0.3076 & 0.4879 & 0.1414\\
+NFCorpus & Test & 0.3158 & 0.3203 & 0.5043 & 0.1464\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On SciFact, fine-tuning improved all four test
+metrics compared with the pretrained dense model.
+
+However, the fine-tuned model still obtained a
+lower nDCG than BM25 under this training budget.
+
+On NFCorpus, fine-tuning improved Recall and MAP
+but slightly reduced nDCG and MRR.
+
+This indicates that increasing the similarity
+between training positives does not necessarily
+improve the ordering of documents at the top
+of the ranking.
+
+\section{Effect of Increasing Training-Query Coverage}
+
+The restricted NFCorpus model used only 800 of
+the 2590 available training queries.
+
+Since the improvement in dense retrieval was
+relatively small, I investigated whether the model
+would benefit from additional training queries.
+
+The number of training queries was increased to
+2590 while retaining the learning rate, batch size,
+two-epoch budget and maximum of two positive
+documents per query.
+
+\begin{table}[H]
+\centering
+\caption{NFCorpus training-query coverage experiment}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Restricted & All queries\\
+\midrule
+Training queries & 800 & 2590\\
+Positive pairs & 1538 & 4992\\
+Maximum positives/query & 2 & 2\\
+Epochs & 2 & 2\\
+Learning rate & $2\times10^{-5}$ & $2\times10^{-5}$\\
+Batch size & 16 & 16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{NFCorpus validation history using all training queries}
+\begin{tabular}{rrrrrr}
+\toprule
+Epoch & Loss & nDCG & Recall & MRR & MAP\\
+\midrule
+1 & 2.1524 & 0.3173 & 0.3269 & 0.4936 & 0.1484\\
+2 & 1.8473 & 0.3194 & 0.3302 & 0.5082 & 0.1501\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second epoch was selected using validation
+nDCG@10.
+
+The elapsed training time, including validation,
+was 116.37 seconds.
+
+% \reportfigure
+% {nfcorpus_query_coverage.png}
+% {Impact of increasing NFCorpus training-query coverage}
+% {fig:nfcorpus_query_coverage}
+
+\begin{table}[H]
+\centering
+\caption{Effect of increasing the number of NFCorpus training queries}
+\begin{tabular}{lrr}
+\toprule
+Metric & 1538 pairs & 4992 pairs\\
+\midrule
+Validation nDCG@10 & 0.3080 & 0.3194\\
+Test nDCG@10 & 0.3158 & 0.3300\\
+Recall@100 & 0.3203 & 0.3381\\
+MRR@10 & 0.5043 & 0.5146\\
+MAP@100 & 0.1464 & 0.1572\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expanded training-query budget improved all
+four test metrics.
+
+The improvement was obtained without changing
+the epoch budget or the maximum number of
+positives per query.
+
+This suggests that increasing training-query
+coverage provided useful additional relevance
+supervision.
+
+\section{Effect of Full Positive-Pair Training}
+
+Although using all training queries improved
+retrieval effectiveness, the limit of two positive
+documents per query still prevented the model
+from using a large proportion of the available
+NFCorpus relevance judgments.
+
+This restriction is particularly important for
+NFCorpus because a query can have many relevant
+documents.
+
+The training procedure was therefore also evaluated
+with unrestricted positive-pair coverage.
+
+\begin{table}[H]
+\centering
+\small
+\caption{NFCorpus dense training-data experiments recorded in the execution logs}
+\begin{tabular}{lrrrr}
+\toprule
+Training setting & Pairs & Epochs & Val. nDCG & Test nDCG\\
+\midrule
+Restricted & 1538 & 2 & 0.3080 & 0.3158\\
+All queries & 4992 & 2 & 0.3194 & 0.3300\\
+All positives & 110575 & 5 & 0.3816 & 0.3585\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Five-epoch NFCorpus bi-encoder training recorded in the exploratory run}
+\begin{tabular}{rrr}
+\toprule
+Epoch & Training loss & Validation nDCG@10\\
+\midrule
+1 & 1.8659 & 0.3347\\
+2 & 1.1588 & 0.3517\\
+3 & 0.8610 & 0.3743\\
+4 & 0.6969 & 0.3773\\
+5 & 0.6119 & 0.3816\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\reportfigure
+{scifact_full_dense_training.png}
+{SciFact bi-encoder training and validation performance}
+{fig:scifact_full_dense_training}
+
+\reportfigure
+{nfcorpus_full_dense_training.png}
+{NFCorpus bi-encoder training and validation performance}
+{fig:nfcorpus_full_dense_training}
+
+\begin{table}[H]
+\centering
+\small
+\caption{NFCorpus dense retrieval effectiveness across recorded training budgets}
+\begin{tabular}{lrrrr}
+\toprule
+Positive pairs & nDCG & Recall & MRR & MAP\\
+\midrule
+1538 & 0.3158 & 0.3203 & 0.5043 & 0.1464\\
+4992 & 0.3300 & 0.3381 & 0.5146 & 0.1572\\
+110575 & 0.3585 & 0.4309 & 0.4938 & 0.2034\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The larger recorded training budget provided a
+considerable improvement in NFCorpus Recall@100
+and MAP@100.
+
+Compared with the restricted fine-tuned model,
+Recall@100 increased from 0.3203 to 0.4309.
+
+However, MRR@10 decreased from 0.5043 to 0.4938.
+This shows that retrieving a larger number of
+relevant documents does not necessarily improve
+the position of the first relevant document.
+
+To examine these factors more systematically,
+independent full-data training runs with different
+epoch budgets were performed on Kaggle. The selected
+checkpoints were subsequently used in the hybrid
+retrieval and cross-encoder experiments.
+
+% TODO: Insert dense_training_summary.csv results here.
+% Include actual pair counts, requested epochs, selected
+% epochs, validation nDCG and all four test metrics.
+% Do not substitute the exploratory run for a Kaggle run.
+
+% =====================================================
+\chapter{Hybrid Retrieval Experiments}
+
+\section{Fusion Weight Selection}
+
+\begin{table}[H]
+\centering
+\caption{Validation-selected BM25 weights}
+\begin{tabular}{lrr}
+\toprule
+Dense model used in hybrid & SciFact & NFCorpus\\
+\midrule
+Pretrained & 0.5 & 0.5\\
+Restricted fine-tuning & 0.4 & 0.6\\
+Selected full-data fine-tuning & 0.4 & 0.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+SciFact benefited from a larger dense contribution
+after fine-tuning, whereas NFCorpus assigned a
+larger weight to BM25 under the restricted
+training setting.
+
+When the selected full-data models were used,
+the BM25 weight of 0.4 was selected on both
+datasets.
+
+The change in NFCorpus fusion weight indicates
+that a larger dense contribution became useful
+after increasing the training budget.
+
+% \reportfigure
+% {scifact_restricted_alpha.png}
+% {Weighted fusion sensitivity on SciFact with restricted training}
+% {fig:scifact_restricted_alpha}
+
+% \reportfigure
+% {nfcorpus_restricted_alpha.png}
+% {Weighted fusion sensitivity on NFCorpus with restricted training}
+% {fig:nfcorpus_restricted_alpha}
+
+% \reportfigure
+% {scifact_full_alpha.png}
+% {Weighted fusion sensitivity using the selected SciFact model}
+% {fig:scifact_full_alpha}
+
+% \reportfigure
+% {nfcorpus_full_alpha.png}
+% {Weighted fusion sensitivity using the selected NFCorpus model}
+% {fig:nfcorpus_full_alpha}
+
+Choosing an appropriate fusion weight is
+important. Assigning nearly all of the weight
+to a single retriever can reduce the benefit
+obtained from combining lexical and semantic
+information.
+
+\section{RRF Sensitivity}
+
+\begin{table}[H]
+\centering
+\caption{Validation nDCG@10 for different RRF constants under restricted training}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & 10 & 30 & 60 & 100\\
+\midrule
+SciFact pretrained & 0.7501 & 0.7453 & 0.7386 & 0.7355\\
+SciFact fine-tuned & 0.7738 & 0.7682 & 0.7663 & 0.7592\\
+NFCorpus pretrained & 0.3312 & 0.3307 & 0.3281 & 0.3296\\
+NFCorpus fine-tuned & 0.3350 & 0.3337 & 0.3335 & 0.3343\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Smaller values of $c$ generally produced better
+validation results in the investigated restricted
+training configurations.
+
+However, the primary comparison retains the
+standard value $c=60$.
+
+Consequently, the results do not establish that
+weighted fusion is better than every possible
+RRF configuration.
+
+% TODO: Insert the RRF sensitivity table from the
+% selected full-data fusion tuning JSON files.
+
+\section{SciFact Hybrid Results}
+
+\begin{table}[H]
+\centering
+\small
+\caption{First-stage test results on SciFact with restricted training}
+\begin{tabular}{llrrrr}
+\toprule
+ID & System & nDCG & Recall & MRR & MAP\\
+\midrule
+S01 & BM25 & 0.6918 & 0.9309 & 0.6528 & 0.6466\\
+S02 & Pretrained dense & 0.6451 & 0.9250 & 0.6047 & 0.6031\\
+S03 & Fine-tuned dense & 0.6803 & 0.9433 & 0.6336 & 0.6317\\
+S04 & Pretrained RRF & 0.7159 & 0.9550 & 0.6827 & 0.6736\\
+S05 & Fine-tuned RRF & 0.7331 & 0.9720 & 0.7003 & 0.6924\\
+S06 & Pretrained weighted & 0.7281 & 0.9550 & 0.6984 & 0.6928\\
+S07 & Fine-tuned weighted &
+\textbf{0.7393} & \textbf{0.9727} &
+\textbf{0.7041} & \textbf{0.7003}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fine-tuned weighted hybrid improved
+test nDCG by approximately 6.87\% relative
+to BM25.
+
+Recall@100 also increased from 0.9309 to 0.9727.
+
+The improvement across all four metrics indicates
+that the lexical and semantic retrieval methods
+are useful when combined.
+
+The validation-based selection using the full-data
+model also retained weighted fusion as the preferred
+configuration.
+
+\section{NFCorpus Hybrid Results}
+
+\begin{table}[H]
+\centering
+\small
+\caption{First-stage test results on NFCorpus with restricted training}
+\begin{tabular}{llrrrr}
+\toprule
+ID & System & nDCG & Recall & MRR & MAP\\
+\midrule
+S01 & BM25 & 0.3292 & 0.2487 & 0.5312 & 0.1470\\
+S02 & Pretrained dense & 0.3167 & 0.3115 & 0.5077 & 0.1428\\
+S03 & Fine-tuned dense & 0.3158 & 0.3203 & 0.5043 & 0.1464\\
+S04 & Pretrained RRF & 0.3557 & 0.3227 & 0.5622 & 0.1704\\
+S05 & Fine-tuned RRF & 0.3543 & \textbf{0.3297} & 0.5617 & 0.1702\\
+S06 & Pretrained weighted & 0.3529 & 0.3212 & 0.5556 & 0.1677\\
+S07 & Fine-tuned weighted &
+\textbf{0.3588} & 0.3273 &
+\textbf{0.5658} & \textbf{0.1721}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On NFCorpus, S07 improved nDCG by approximately
+9\% relative to BM25.
+
+An interesting observation is that the fine-tuned
+dense model did not improve standalone nDCG,
+but it contributed to the strongest hybrid
+configuration under the restricted training setting.
+
+Thus, standalone model performance is not always
+a sufficient criterion for deciding whether a
+retriever is useful in a hybrid architecture.
+
+\subsection{Effect of Increasing Training-Query Coverage}
+
+Fusion was also evaluated with the bi-encoder
+trained on all 2590 NFCorpus training queries
+using a maximum of two positives per query.
+
+\begin{table}[H]
+\centering
+\small
+\caption{NFCorpus hybrid retrieval using the 4992-pair dense model}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & nDCG & Recall & MRR & MAP\\
+\midrule
+Fine-tuned dense & 0.3300 & 0.3381 & 0.5146 & 0.1572\\
+Fine-tuned RRF & 0.3656 & 0.3441 & 0.5812 & 0.1769\\
+Fine-tuned weighted & 0.3642 & 0.3386 & 0.5615 & 0.1781\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both hybrid configurations improved in nDCG
+compared with their restricted-training results.
+
+In this experiment, RRF achieved slightly
+higher test nDCG, Recall and MRR than
+weighted fusion.
+
+Weighted fusion retained a higher MAP and
+slightly higher reported validation nDCG
+than RRF with $c=60$.
+
+
+
+% TODO: Insert S01--S07 exact-search results from
+% the selected Kaggle comparison CSV for each dataset.
+
+% =====================================================
+\chapter{Cross-Encoder Re-ranking Experiments}
+
+\section{Training Examples}
+
+\begin{table}[H]
+\centering
+\caption{Cross-encoder training sample counts with restricted data}
+\begin{tabular}{lrr}
+\toprule
+Parameter & SciFact & NFCorpus\\
+\midrule
+Training queries & 647 & 800\\
+Positive pairs & 716 & 1538\\
+Hard negative occurrences & 1432 & 2760\\
+Random negative occurrences & 716 & 1538\\
+Total training examples & 2864 & 5836\\
+Epochs & 1 & 1\\
+Average training loss & 0.4398 & 0.9773\\
+Training duration (seconds) & 24.19 & 49.54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Positive examples were obtained from the training
+relevance judgments. Hard negatives were sampled
+from BM25 retrieval candidates that were not known
+to be relevant. Random negatives were sampled
+from the collection.
+
+The actual NFCorpus hard-negative count was
+smaller than the requested count because the
+required number of eligible candidates was
+not always available.
+
+\section{Effect of Increasing the Training Budget}
+
+The restricted NFCorpus cross-encoder used only
+800 of the 2590 available training queries.
+
+Since the initial cross-encoder results showed
+considerable ranking degradation, I investigated
+whether using more training examples could
+improve its effectiveness.
+
+The larger training procedure removed the
+restriction on training queries and positive
+documents per query.
+
+An exploratory full-data NFCorpus training run
+constructed the following number of examples.
+
+\begin{table}[H]
+\centering
+\caption{NFCorpus cross-encoder training-data sizes recorded in the execution logs}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Restricted & Full data\\
+\midrule
+Positive pairs & 1538 & 110575\\
+Hard negative occurrences & 2760 & 214953\\
+Random negative occurrences & 1538 & 110575\\
+Total example occurrences & 5836 & 436103\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number of training-example occurrences
+increased considerably.
+
+At a batch size of 16, the larger dataset requires
+
+\[
+\left\lceil \frac{436103}{16}\right\rceil
+=27257
+\]
+
+optimization steps per epoch.
+
+This explains why cross-encoder training on
+NFCorpus required substantially more computation
+than the restricted training experiment.
+
+
+\reportfigure
+{scifact_full_ce_loss.png}
+{Full-data cross-encoder training loss on SciFact}
+{fig:scifact_full_ce_loss}
+
+\reportfigure
+{nfcorpus_full_ce_loss.png}
+{Full-data cross-encoder training loss on NFCorpus}
+{fig:nfcorpus_full_ce_loss}
+
+% TODO: Insert the completed Kaggle CE training summary.
+% Include actual epochs, sample counts, duration,
+% training loss and validation/test retrieval metrics.
+
+\section{Effect on SciFact}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cross-encoder effect on SciFact with restricted training}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & nDCG & Recall & MRR & MAP\\
+\midrule
+S07: Hybrid only & 0.7393 & 0.9727 & 0.7041 & 0.7003\\
+S14: Pretrained CE & 0.6808 & 0.9727 & 0.6497 & 0.6440\\
+S21: Fine-tuned CE & 0.6843 & 0.9727 & 0.6534 & 0.6475\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pretrained cross-encoder reduced nDCG by
+0.0585 compared with the hybrid-only system.
+
+Fine-tuning the cross-encoder recovered a small
+part of this reduction, but the result remained
+below the first-stage hybrid.
+
+Recall@100 remained unchanged for both re-ranked
+configurations.
+
+The final validation-based selection using the
+full-data models also retained the hybrid system
+without a cross-encoder.
+
+\section{Effect on NFCorpus}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cross-encoder effect on NFCorpus with restricted training}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & nDCG & Recall & MRR & MAP\\
+\midrule
+S07: Hybrid only & 0.3588 & 0.3273 & 0.5658 & 0.1721\\
+S14: Pretrained CE & 0.3529 & 0.3273 & 0.5841 & 0.1695\\
+S21: Fine-tuned CE & 0.2688 & 0.3273 & 0.4490 & 0.1260\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pretrained cross-encoder slightly reduced
+nDCG and MAP, but improved MRR.
+
+This means that the first relevant document
+was placed earlier on average, even though
+overall ranking effectiveness decreased.
+
+The restricted fine-tuned cross-encoder reduced
+nDCG, MRR and MAP considerably.
+
+Its nDCG decreased by approximately 25.1\%
+relative to the hybrid-only system.
+
+Although the larger training budget provided
+more relevance supervision, the final system
+selection still did not choose a cross-encoder.
+
+The result indicates that increasing training
+coverage alone was not sufficient to make
+cross-encoder re-ranking the preferred
+configuration for deployment.
+
+% TODO: Add full-data S07, S14 and S21 comparisons
+% for both datasets using the final exact-search CSVs.
+
+\section{Why Recall Remains Unchanged}
+
+An important finding from the restricted
+comparison files is that Recall@100 is identical
+for each first-stage system and its corresponding
+two cross-encoder variants.
+
+The cross-encoder receives a fixed set of
+retrieved candidates and changes only their
+order.
+
+If $C_q$ denotes the candidate set and $R_q$
+denotes the relevant document set, then
+
+\[
+Recall@100(q)=\frac{|C_q\cap R_q|}{|R_q|}.
+\]
+
+Reordering the documents does not change the
+intersection $C_q\cap R_q$.
+
+Therefore, the observed degradation is a
+ranking problem rather than a loss of candidate
+coverage.
+
+\section{Cross-Encoder Improvements on Other Systems}
+
+The cross-encoder did not fail in every experiment.
+
+\begin{table}[H]
+\centering
+\caption{Examples where pretrained re-ranking improved test nDCG under restricted training}
+\begin{tabular}{llrr}
+\toprule
+Dataset & Retriever & Before CE & After CE\\
+\midrule
+SciFact & Pretrained dense & 0.6451 & 0.6817\\
+SciFact & Fine-tuned dense & 0.6803 & 0.6850\\
+NFCorpus & BM25 & 0.3292 & 0.3509\\
+NFCorpus & Pretrained dense & 0.3167 & 0.3422\\
+NFCorpus & Fine-tuned dense & 0.3158 & 0.3481\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This indicates that re-ranking can improve a
+weaker first-stage ranking while still failing
+to improve a stronger hybrid ranking.
+
+\section{Possible Reasons for Re-ranking Degradation}
+
+The aggregate restricted-training results establish
+that the cross-encoder reduced ranking effectiveness
+in the strongest hybrid configuration.
+
+The final validation selection also preferred the
+hybrid without cross-encoder re-ranking.
+
+However, these results do not independently establish
+which training or architectural factor caused
+the reduction.
+
+The following explanations are possible causes.
+
+\subsection{Domain Mismatch}
+
+The pretrained cross-encoder was trained on
+MS MARCO passage ranking.
+
+Scientific evidence retrieval and biomedical
+retrieval require different forms of relevance.
+
+For example, a document mentioning the same
+disease as a query may not answer the particular
+medical question being asked.
+
+A general-purpose ranking model may assign
+a high score based on topical similarity,
+even when the document provides limited
+relevant evidence.
+
+\subsection{False Negative Examples}
+
+A document that is not marked relevant is
+not necessarily irrelevant.
+
+The training procedure samples negatives
+from documents outside the known positive set.
+
+Some of these documents may actually satisfy
+the query but may not have been judged.
+
+This problem is particularly important for
+NFCorpus because many documents can be
+relevant to a single query.
+
+Increasing the number of positive examples does
+not completely eliminate this problem because
+the relevance judgments may still be incomplete.
+
+\subsection{Binary Treatment of Graded Relevance}
+
+NFCorpus contains relevance grades 1 and 2,
+but the cross-encoder training maps both
+grades to the same positive label.
+
+\begin{table}[H]
+\centering
+\caption{Illustration of relevance information lost by binary labels}
+\begin{tabular}{lrr}
+\toprule
+Document & Relevance grade & Training label\\
+\midrule
+Partially relevant & 1 & 1\\
+Highly relevant & 2 & 1\\
+Sampled negative & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The binary objective does not explicitly
+encourage the grade-2 document to be ranked
+above the grade-1 document.
+
+However, nDCG rewards placing highly relevant
+documents earlier in the ranking.
+
+This creates a mismatch between the training
+objective and the evaluation objective.
+
+This limitation remains even when the model
+is trained with a larger number of relevance
+judgments.
+
+\subsection{Training-Query Coverage}
+
+The restricted NFCorpus cross-encoder used
+800 of the 2590 available training queries.
+
+This represents approximately 30.9\% of
+the available training-query partition.
+
+The limited coverage may have restricted
+the diversity of domain-specific relevance
+examples available during training.
+
+The full-data training experiment investigated
+this possibility by removing the query and
+positive-pair restrictions.
+
+However, the final selected configuration still
+did not contain a cross-encoder. This suggests
+that other factors, including the training
+objective and re-ranking strategy, also need
+to be considered.
+
+\subsection{Replacing Hybrid Scores}
+
+The first-stage hybrid score combines
+lexical and semantic evidence.
+
+The cross-encoder then replaces this ranking
+with an ordering based on its own scores.
+
+Consider the following illustrative example.
+
+\begin{table}[H]
+\centering
+\caption{Illustrative example of harmful re-ranking}
+\begin{tabular}{lrrr}
+\toprule
+Document & Hybrid score & CE score & Relevance\\
+\midrule
+A & 0.90 & 0.45 & 2\\
+B & 0.75 & 0.82 & 0\\
+C & 0.60 & 0.65 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before re-ranking, the order is A, B, C.
+After re-ranking, the order becomes B, C, A.
+
+The relevant document that was originally
+ranked first is moved to the third position.
+
+The candidate set is unchanged, so recall
+does not change. However, nDCG and MRR decrease.
+
+This is an illustrative example, not an
+observed query-level output.
+
+One possible improvement is to retain the
+hybrid score while incorporating the
+cross-encoder score:
+
+\begin{equation}
+S_{\mathrm{final}}=
+\beta S'_{\mathrm{hybrid}}
++(1-\beta)S'_{\mathrm{CE}}.
+\end{equation}
+
+This modification is proposed for future work
+and was not evaluated in the project.
+
+\subsection{Sequence Truncation}
+
+The cross-encoder uses a maximum input
+sequence length of 256 tokens.
+
+Since the query and document are processed
+together, some document information may be
+removed during tokenization.
+
+If important evidence occurs near the end
+of an abstract, truncation may affect the
+model's relevance estimate.
+
+\section{Decision}
+
+The final validation-based comparison supports
+retaining the hybrid pipeline without a
+cross-encoder on either dataset.
+
+This does not mean that cross-encoders are
+generally ineffective.
+
+It means that the particular models,
+training budgets and re-ranking strategy
+investigated in this project did not provide
+a sufficient improvement over the selected
+hybrid configuration.
+
+% =====================================================
+\chapter{Comprehensive System Comparison}
+
+\section{Complete SciFact Test Results}
+
+\begin{table} [!htbp]
+\centering
+\small
+\caption{All 21 SciFact configurations under restricted training}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+ID & Configuration & nDCG & Recall & MRR & MAP\\
+\midrule
+S01 & BM25 & 0.6918 & 0.9309 & 0.6528 & 0.6466\\
+S02 & Pretrained dense & 0.6451 & 0.9250 & 0.6047 & 0.6031\\
+S03 & Fine-tuned dense & 0.6803 & 0.9433 & 0.6336 & 0.6317\\
+S04 & Pretrained RRF & 0.7159 & 0.9550 & 0.6827 & 0.6736\\
+S05 & Fine-tuned RRF & 0.7331 & 0.9720 & 0.7003 & 0.6924\\
+S06 & Pretrained weighted & 0.7281 & 0.9550 & 0.6984 & 0.6928\\
+S07 & Fine-tuned weighted &
+\textbf{0.7393} & \textbf{0.9727} &
+\textbf{0.7041} & \textbf{0.7003}\\
+\midrule
+S08 & S01 + pretrained CE & 0.6812 & 0.9309 & 0.6524 & 0.6441\\
+S09 & S02 + pretrained CE & 0.6817 & 0.9250 & 0.6484 & 0.6407\\
+S10 & S03 + pretrained CE & 0.6850 & 0.9433 & 0.6512 & 0.6439\\
+S11 & S04 + pretrained CE & 0.6783 & 0.9550 & 0.6484 & 0.6425\\
+S12 & S05 + pretrained CE & 0.6785 & 0.9720 & 0.6486 & 0.6434\\
+S13 & S06 + pretrained CE & 0.6792 & 0.9550 & 0.6490 & 0.6428\\
+S14 & S07 + pretrained CE & 0.6808 & 0.9727 & 0.6497 & 0.6440\\
+\midrule
+S15 & S01 + fine-tuned CE & 0.6854 & 0.9309 & 0.6578 & 0.6498\\
+S16 & S02 + fine-tuned CE & 0.6826 & 0.9250 & 0.6513 & 0.6433\\
+S17 & S03 + fine-tuned CE & 0.6863 & 0.9433 & 0.6531 & 0.6454\\
+S18 & S04 + fine-tuned CE & 0.6822 & 0.9550 & 0.6517 & 0.6453\\
+S19 & S05 + fine-tuned CE & 0.6836 & 0.9720 & 0.6525 & 0.6465\\
+S20 & S06 + fine-tuned CE & 0.6821 & 0.9550 & 0.6521 & 0.6455\\
+S21 & S07 + fine-tuned CE & 0.6843 & 0.9727 & 0.6534 & 0.6475\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+The strongest configuration under restricted
+training was S07.
+
+The hybrid systems generally performed better
+than the standalone retrieval methods.
+
+The pretrained and fine-tuned cross-encoders
+improved some standalone rankings but did not
+provide an improvement over the strongest
+weighted hybrid configuration.
+
+% TODO: Insert the complete 21-system SciFact table
+% from the selected full-data comparison CSV.
+
+\section{Complete NFCorpus Test Results}
+
+\begin{table}[H]
+\centering
+\small
+\caption{All 21 NFCorpus configurations under restricted training}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+ID & Configuration & nDCG & Recall & MRR & MAP\\
+\midrule
+S01 & BM25 & 0.3292 & 0.2487 & 0.5312 & 0.1470\\
+S02 & Pretrained dense & 0.3167 & 0.3115 & 0.5077 & 0.1428\\
+S03 & Fine-tuned dense & 0.3158 & 0.3203 & 0.5043 & 0.1464\\
+S04 & Pretrained RRF & 0.3557 & 0.3227 & 0.5622 & 0.1704\\
+S05 & Fine-tuned RRF & 0.3543 & \textbf{0.3297} & 0.5617 & 0.1702\\
+S06 & Pretrained weighted & 0.3529 & 0.3212 & 0.5556 & 0.1677\\
+S07 & Fine-tuned weighted &
+\textbf{0.3588} & 0.3273 &
+\textbf{0.5658} & \textbf{0.1721}\\
+\midrule
+S08 & S01 + pretrained CE & 0.3509 & 0.2487 & \textbf{0.5895} & 0.1596\\
+S09 & S02 + pretrained CE & 0.3422 & 0.3115 & 0.5653 & 0.1609\\
+S10 & S03 + pretrained CE & 0.3481 & 0.3203 & 0.5735 & 0.1658\\
+S11 & S04 + pretrained CE & 0.3524 & 0.3227 & 0.5841 & 0.1684\\
+S12 & S05 + pretrained CE & 0.3528 & 0.3297 & 0.5842 & 0.1699\\
+S13 & S06 + pretrained CE & 0.3526 & 0.3212 & 0.5839 & 0.1684\\
+S14 & S07 + pretrained CE & 0.3529 & 0.3273 & 0.5841 & 0.1695\\
+\midrule
+S15 & S01 + fine-tuned CE & 0.3017 & 0.2487 & 0.5020 & 0.1393\\
+S16 & S02 + fine-tuned CE & 0.2648 & 0.3115 & 0.4508 & 0.1214\\
+S17 & S03 + fine-tuned CE & 0.2663 & 0.3203 & 0.4495 & 0.1228\\
+S18 & S04 + fine-tuned CE & 0.2671 & 0.3227 & 0.4459 & 0.1240\\
+S19 & S05 + fine-tuned CE & 0.2694 & 0.3297 & 0.4508 & 0.1263\\
+S20 & S06 + fine-tuned CE & 0.2682 & 0.3212 & 0.4494 & 0.1246\\
+S21 & S07 + fine-tuned CE & 0.2688 & 0.3273 & 0.4490 & 0.1260\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Weighted fusion achieved the highest nDCG and
+MAP in the restricted-training comparison.
+
+However, fine-tuned RRF achieved slightly
+higher Recall@100, while pretrained
+cross-encoder re-ranking of BM25 achieved
+the highest MRR@10.
+
+This shows that different retrieval configurations
+may be preferable depending on the metric.
+
+Since nDCG@10 was selected as the primary metric,
+the validation-based selection favoured the
+weighted hybrid.
+
+% TODO: Insert the complete 21-system NFCorpus table
+% from the selected full-data comparison CSV.
+
+\section{Overall nDCG Comparison}
+
+% \reportfigure
+% {restricted_ndcg_comparison.png}
+% {Complete nDCG comparison under restricted training}
+% {fig:restricted_ndcg_comparison}
+
+\reportfigure
+{scifact_full_ndcg.png}
+{Comparison of SciFact retrieval configurations using the selected full-data models}
+{fig:scifact_full_ndcg}
+
+\reportfigure
+{nfcorpus_full_ndcg.png}
+{Comparison of NFCorpus retrieval configurations using the selected full-data models}
+{fig:nfcorpus_full_ndcg}
+
+\reportfigure
+{scifact_full_recall.png}
+{Recall@100 comparison on SciFact}
+{fig:scifact_full_recall}
+
+\reportfigure
+{nfcorpus_full_recall.png}
+{Recall@100 comparison on NFCorpus}
+{fig:nfcorpus_full_recall}
+
+\section{Average Effect of Re-ranking}
+
+The restricted NFCorpus fine-tuned cross-encoder
+reduced test nDCG for all seven first-stage
+retrieval configurations.
+
+Its performance was also below the pretrained
+cross-encoder for all seven configurations.
+
+On SciFact, restricted fine-tuning improved test
+nDCG relative to the pretrained cross-encoder for
+each corresponding candidate-generation system.
+
+Nevertheless, the strongest first-stage hybrid
+remained better than every cross-encoder variant
+in the restricted-training comparison.
+
+This suggests that the effectiveness of
+cross-encoder adaptation depends on the
+dataset and training strategy.
+
+The final validation selection also retained
+S07 for both datasets after evaluating the
+full-data neural models.
+
+The final selected configuration therefore
+remained the same, although the underlying
+trained models and retrieval effectiveness
+changed.
+
+% =====================================================
+\chapter{Ablation Study and Observations}
+
+\section{Component-Wise Comparison}
+
+\begin{table}[H]
+\centering
+\caption{Absolute change in test nDCG@10 under restricted training}
+\begin{tabular}{lrr}
+\toprule
+Comparison & SciFact & NFCorpus\\
+\midrule
+Fine-tuning: S03 - S02 & +0.0352 & -0.0009\\
+Hybrid over dense: S07 - S03 & +0.0590 & +0.0430\\
+Hybrid over BM25: S07 - S01 & +0.0475 & +0.0296\\
+Weighted over RRF: S07 - S05 & +0.0063 & +0.0045\\
+Pretrained CE: S14 - S07 & -0.0585 & -0.0058\\
+Fine-tuned CE: S21 - S07 & -0.0550 & -0.0900\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hybrid retrieval provided the most consistent
+improvement across the two datasets.
+
+Fine-tuning was clearly useful for SciFact
+dense retrieval, while its initial effect
+on NFCorpus was mixed.
+
+The difference between weighted fusion and
+RRF was small compared with the difference
+between hybrid and standalone retrieval.
+
+The ablation values above are calculated from
+the restricted-training comparison files.
+
+% TODO: Add the corresponding full-data ablation table
+% from the selected final comparison CSVs.
+
+\section{Effect of Training Data on Retrieval Effectiveness}
+
+The training-query coverage experiment showed
+that increasing the number of training queries
+improved NFCorpus dense retrieval.
+
+The final hybrid results provide further evidence
+that the larger training budget was useful.
+
+\begin{table}[H]
+\centering
+\caption{Effect of training budget on the final HNSW hybrid pipeline}
+\begin{tabular}{llrr}
+\toprule
+Dataset & Metric & Restricted & Full data\\
+\midrule
+SciFact & nDCG@10 & 0.7393 & 0.7548\\
+& Recall@100 & 0.9727 & 0.9743\\
+& MRR@10 & 0.7041 & 0.7225\\
+& MAP@100 & 0.7003 & 0.7160\\
+\midrule
+NFCorpus & nDCG@10 & 0.3589 & 0.3906\\
+& Recall@100 & 0.3271 & 0.4377\\
+& MRR@10 & 0.5658 & 0.5585\\
+& MAP@100 & 0.1721 & 0.2190\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nDCG@10 of the final SciFact pipeline
+increased from 0.7393 to 0.7548.
+
+On NFCorpus, nDCG@10 increased from 0.3589
+to 0.3906, while Recall@100 increased from
+0.3271 to 0.4377.
+
+This corresponds to an improvement of approximately
+33.8\% in NFCorpus Recall@100.
+
+The larger improvement on NFCorpus is consistent
+with the substantial increase in the amount
+of training relevance supervision.
+
+However, the comparison reflects the combined
+effect of the selected training settings and
+fusion parameters. It does not isolate the
+individual contribution of every hyperparameter.
+
+\section{Why Recall and MRR Can Behave Differently}
+
+Consider the following illustrative relevance
+sequences.
+
+\begin{table}[H]
+\centering
+\caption{Example showing the difference between ranking metrics}
+\begin{tabular}{crr}
+\toprule
+Rank & System A & System B\\
+\midrule
+1 & 1 & 0\\
+2 & 0 & 2\\
+3 & 0 & 2\\
+4 & 1 & 1\\
+5 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+System A has a reciprocal rank of 1 because
+the first document is relevant.
+
+System B has a reciprocal rank of 0.5,
+but retrieves more relevant documents and
+more highly relevant documents.
+
+This illustrates why a model may improve
+Recall, MAP or nDCG without improving MRR.
+
+The final NFCorpus pipeline demonstrates
+a similar trade-off.
+
+Recall@100 increased from 0.3271 to 0.4377
+and MAP@100 increased from 0.1721 to 0.2190,
+while MRR@10 decreased slightly.
+
+The larger training budget helped retrieve
+more relevant documents overall without
+necessarily placing the first relevant
+document earlier in the ranking.
+
+\section{Lexical and Semantic Complementarity}
+
+The lexical retriever is useful when a query
+contains specific words that should occur in
+the relevant document.
+
+The dense retriever is useful when the same
+concept is expressed using different words.
+
+For example, the terms ``physical activity''
+and ``exercise'' may occur in documents
+discussing the same health-related topic.
+
+The improvements observed after hybrid fusion
+are consistent with this complementary
+behaviour.
+
+The query-level evaluation also provides
+examples where combining the two retrieval
+methods improves candidate coverage or
+the ranking of relevant documents.
+
+\section{Query-Level Error Analysis}
+
+To understand the behaviour of individual
+retrieval methods, ten test queries were
+randomly selected from each dataset using
+random seed 42.
+
+The same queries were evaluated using BM25,
+fine-tuned dense HNSW retrieval and the final
+hybrid pipeline.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Observed query-level nDCG@10 results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Query topic & BM25 & Dense & Hybrid\\
+\midrule
+SciFact & Breast cancer & 1.0000 & 0.3562 & 1.0000\\
+SciFact & Sequence assembly & 0.2891 & 0.0000 & 0.0000\\
+SciFact & Cellular aging & 0.0000 & 0.0000 & 0.0000\\
+SciFact & Stress-resistant spores & 0.3333 & 0.0000 & 0.0000\\
+SciFact & HTLV-1 infection & 0.2891 & 0.3155 & 0.3869\\
+NFCorpus & Maple syrup & 1.0000 & 0.3869 & 0.9197\\
+NFCorpus & Tempeh & 0.2350 & 0.2320 & 0.3000\\
+NFCorpus & Liver disease & 0.8365 & 0.9266 & 1.0000\\
+NFCorpus & Japan & 0.4124 & 0.7543 & 0.6727\\
+NFCorpus & Soil health & 0.0000 & 0.0000 & 0.0000\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Successful Fusion}
+
+Consider the following SciFact query.
+
+\begin{quote}
+Infection of human T-cell lymphotropic virus
+type 1 is most frequent in individuals of
+African origin.
+\end{quote}
+
+\begin{table}[H]
+\centering
+\caption{Retrieval performance for SciFact query 628}
+\begin{tabular}{lrrr}
+\toprule
+System & nDCG@10 & First relevant rank & Recall@100\\
+\midrule
+BM25 & 0.2891 & 10 & 1.0000\\
+Dense HNSW & 0.3155 & 8 & 1.0000\\
+Hybrid & 0.3869 & 5 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both individual retrieval methods successfully
+retrieved the judged relevant document within
+the first hundred results.
+
+However, hybrid fusion improved its position
+to rank 5.
+
+This is an example where the benefit of fusion
+comes from improving the ranking rather than
+increasing candidate recall.
+
+A similar observation was obtained for the
+NFCorpus query ``tempeh''.
+
+\begin{table}[H]
+\centering
+\caption{Retrieval performance for the NFCorpus query tempeh}
+\begin{tabular}{lrrrr}
+\toprule
+System & nDCG & Recall & MRR & MAP\\
+\midrule
+BM25 & 0.2350 & 0.1111 & 1.0000 & 0.1111\\
+Dense HNSW & 0.2320 & 0.3333 & 0.5000 & 0.1077\\
+Hybrid & 0.3000 & 0.4444 & 0.5000 & 0.1452\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hybrid system retrieved a larger proportion
+of the judged relevant documents than either
+individual retriever.
+
+Although BM25 placed the first relevant document
+at rank 1, the hybrid obtained better nDCG,
+Recall and MAP.
+
+\subsection{Lexical Retrieval Strengths}
+
+Consider the SciFact query:
+
+\begin{quote}
+The risk of breast cancer among parous women
+increases with placental weight of pregnancies,
+and this association is strongest for
+premenopausal breast cancer.
+\end{quote}
+
+The highest-ranked document returned by the
+hybrid pipeline was:
+
+\begin{quote}
+Pregnancy characteristics and maternal risk
+of breast cancer.
+\end{quote}
+
+Its document identifier was 37480103, with a
+hybrid retrieval score of 0.8490.
+
+\begin{table}[H]
+\centering
+\caption{Retrieval performance for SciFact query 1266}
+\begin{tabular}{lrrrr}
+\toprule
+System & nDCG & Recall & MRR & MAP\\
+\midrule
+BM25 & 1.0000 & 1.0000 & 1.0000 & 1.0000\\
+Dense HNSW & 0.3562 & 1.0000 & 0.1667 & 0.1667\\
+Hybrid & 1.0000 & 1.0000 & 1.0000 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The judged relevant document was ranked first
+by BM25 and hybrid retrieval, but sixth by
+dense retrieval.
+
+This illustrates the usefulness of retaining
+lexical retrieval for queries containing
+specific scientific terminology.
+
+\subsection{Semantic Retrieval Strengths}
+
+For the NFCorpus query ``Japan'', dense
+retrieval achieved nDCG@10 of 0.7543, compared
+with 0.4124 for BM25.
+
+\begin{table}[H]
+\centering
+\caption{Retrieval performance for the NFCorpus query Japan}
+\begin{tabular}{lrrrr}
+\toprule
+System & nDCG & Recall & MRR & MAP\\
+\midrule
+BM25 & 0.4124 & 0.1290 & 0.5000 & 0.0576\\
+Dense HNSW & 0.7543 & 0.1559 & 1.0000 & 0.0838\\
+Hybrid & 0.6727 & 0.1935 & 1.0000 & 0.0995\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hybrid obtained the highest Recall@100
+and MAP@100, but its nDCG was below that of
+the dense retriever.
+
+This demonstrates that combining retrieval
+scores does not always preserve the strongest
+early-ranking performance of an individual
+retrieval method.
+
+\subsection{Ranking Failures}
+
+Consider the following SciFact query.
+
+\begin{quote}
+De novo assembly of sequence data has more
+specific contigs than unassembled sequence data.
+\end{quote}
+
+BM25 placed the judged relevant document at
+rank 10.
+
+Dense retrieval and hybrid retrieval placed
+the relevant document outside the top ten.
+
+Consequently, BM25 obtained nDCG@10 of 0.2891,
+while the other two methods obtained zero.
+
+However, all three methods obtained Recall@100
+of 1.0.
+
+A similar observation was obtained for the
+query concerning stress-resistant spores.
+
+\begin{table}[H]
+\centering
+\caption{Relevant-document ranks for two SciFact ranking failures}
+\begin{tabular}{lrrr}
+\toprule
+Query ID & BM25 & Dense HNSW & Hybrid\\
+\midrule
+312 & 10 & 52 & 19\\
+887 & 7 & 36 & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both examples demonstrate that a high candidate
+recall does not guarantee a strong ranking
+within the first ten results.
+
+\subsection{Candidate-Generation Failures}
+
+For the NFCorpus query ``soil health'', all
+three retrieval methods obtained zero nDCG,
+Recall, MRR and MAP.
+
+In this case, the judged relevant documents
+were not retrieved within the first hundred
+candidates.
+
+The query ``Bush administration'' exhibited
+the same behaviour.
+
+Unlike the earlier SciFact ranking failures,
+these examples demonstrate a candidate-generation
+problem rather than a problem limited to the
+ordering of retrieved relevant documents.
+
+A cross-encoder operating on the same fixed
+candidate set would not be able to recover
+a relevant document that was absent from
+that set.
+
+These observations show that no single retrieval
+method is consistently superior for every query.
+
+Paired statistical significance testing would
+still be required before claiming that small
+differences between complete retrieval systems
+are statistically significant.
+
+% =====================================================
+\chapter{Final Pipeline Selection}
+
+\section{Selection Criterion}
+
+The final retrieval configuration was selected
+using validation nDCG@10.
+
+S07 achieved the highest validation nDCG in
+the restricted-training comparison on both
+datasets.
+
+The final system selection using the selected
+full-data models also retained S07.
+
+\begin{table}[H]
+\centering
+\caption{Validation-selected retrieval configurations}
+\begin{tabular}{lrr}
+\toprule
+Parameter & SciFact & NFCorpus\\
+\midrule
+Selected system & S07 & S07\\
+Lexical retrieval & BM25 & BM25\\
+Dense retrieval & MiniLM-ft & MiniLM-ft\\
+Fusion & Weighted & Weighted\\
+BM25 weight & 0.4 & 0.4\\
+Dense weight & 0.6 & 0.6\\
+Cross-encoder & None & None\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+S07 was selected because it provided the
+strongest validation ranking effectiveness,
+rather than because it contained the largest
+number of neural components.
+
+\section{Final Architecture}
+
+\reportfigure
+{final_pipeline_architecture.png}
+{Selected hybrid retrieval pipeline using FAISS HNSW}
+{fig:final_pipeline_architecture}
+
+The final system consists of two parallel
+retrieval branches.
+
+The first branch uses BM25 to retrieve
+lexically related documents.
+
+The second branch uses the selected fine-tuned
+MiniLM bi-encoder and a FAISS HNSW index to
+retrieve semantically related documents.
+
+Both branches return up to 100 candidates.
+
+The corresponding scores are normalized
+independently and combined using weighted
+score fusion.
+
+For both datasets, the final score is
+
+\begin{equation}
+S_{\mathrm{final}}(d)=
+0.4S'_{\mathrm{BM25}}(d)
++0.6S'_{\mathrm{dense}}(d).
+\end{equation}
+
+The combined candidates are sorted according
+to the final score.
+
+Cross-encoder re-ranking is excluded because
+it did not provide an improvement sufficient
+to justify its inclusion under the primary
+validation selection criterion.
+
+This also avoids performing an additional
+transformer forward pass for every retrieved
+candidate.
+
+% =====================================================
+\chapter{FAISS Implementation and Efficiency}
+\label{chap:faiss}
+
+\section{HNSW Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Final approximate search configuration}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value\\
+\midrule
+Index & HNSW\\
+Vector dimension & 384\\
+Similarity & Inner product\\
+Graph parameter $M$ & 32\\
+efConstruction & 200\\
+efSearch & 256\\
+Retrieval depth & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The document embeddings are normalized before
+indexing. Consequently, inner-product search
+is equivalent to cosine similarity search.
+
+\section{Approximate Search Agreement}
+
+The overlap between exact and approximate
+top-100 retrieval is calculated as
+
+\begin{equation}
+ANNOverlap@100=
+\frac{|D_{\mathrm{exact}}\cap D_{\mathrm{HNSW}}|}
+{100}.
+\end{equation}
+
+This measurement is different from relevance
+Recall@100.
+
+It measures whether approximate search returns
+the same candidates as exact vector search.
+
+\section{Measured Index Performance}
+
+\begin{table}[H]
+\centering
+\caption{HNSW index measurements under restricted training}
+\begin{tabular}{lrr}
+\toprule
+Measurement & SciFact & NFCorpus\\
+\midrule
+ANN overlap@100 & 0.9992 & 0.9750\\
+Index construction time (s) & 2.56 & 1.24\\
+Index size (MB) & 9.37 & 6.57\\
+Mean vector search time (ms) & 0.711 & 0.416\\
+95th percentile search time (ms) & 0.849 & 0.521\\
+Mean live query time (ms) & 12.43 & 9.76\\
+95th percentile live time (ms) & 21.71 & 16.15\\
+Live latency sample size & 10 & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Final HNSW index measurements during pipeline verification}
+\begin{tabular}{lrr}
+\toprule
+Measurement & SciFact & NFCorpus\\
+\midrule
+ANN overlap@100 & 0.999433 & 0.999319\\
+Index construction time (s) & 1.787 & 1.215\\
+Index size (MB) & 9.37 & 6.57\\
+Mean vector search time (ms) & 0.729 & 0.677\\
+95th percentile search time (ms) & 0.828 & 0.753\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final HNSW index achieved candidate overlap
+of approximately 99.94\% on SciFact and 99.93\%
+on NFCorpus.
+
+The improved agreement on NFCorpus indicates
+that the approximate search returned almost
+the same top-100 dense candidates as exact
+vector retrieval.
+
+The index sizes remained unchanged because the
+document collections, vector dimension and
+HNSW parameters remained the same.
+
+Differences in index construction time and
+search latency should be interpreted with
+respect to the execution environment.
+
+\section{Effect of Approximate Search on Retrieval}
+
+\begin{table}[H]
+\centering
+\caption{Exact and approximate hybrid effectiveness under restricted training}
+\begin{tabular}{llrr}
+\toprule
+Dataset & Metric & Exact & HNSW\\
+\midrule
+SciFact & nDCG@10 & 0.7393 & 0.7393\\
+& Recall@100 & 0.9727 & 0.9727\\
+& MRR@10 & 0.7041 & 0.7041\\
+& MAP@100 & 0.7003 & 0.7003\\
+\midrule
+NFCorpus & nDCG@10 & 0.3588 & 0.3589\\
+& Recall@100 & 0.3273 & 0.3271\\
+& MRR@10 & 0.5658 & 0.5658\\
+& MAP@100 & 0.1721 & 0.1721\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The approximate search preserved almost all of
+the retrieval effectiveness of the exact-search
+hybrid under restricted training.
+
+The small differences in NFCorpus results
+are expected because HNSW does not guarantee
+identical nearest neighbours.
+
+\section{Final Retrieval Effectiveness}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Validation and test results of the final HNSW hybrid pipeline}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Split & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & Validation & 0.7942 & 0.9877 & 0.7638 & 0.7646\\
+SciFact & Test & 0.7548 & 0.9743 & 0.7225 & 0.7160\\
+NFCorpus & Validation & 0.3931 & 0.4372 & 0.5692 & 0.2299\\
+NFCorpus & Test & 0.3906 & 0.4377 & 0.5585 & 0.2190\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final SciFact system achieved nDCG@10
+of 0.7548 and Recall@100 of 0.9743.
+
+The final NFCorpus system achieved nDCG@10
+of 0.3906 and Recall@100 of 0.4377.
+
+Compared with the restricted-training HNSW
+pipeline, the selected full-data models
+provided improvements on both datasets.
+
+% \reportfigure
+% {final_pipeline_comparison.png}
+% {Comparison of final hybrid effectiveness across training budgets}
+% {fig:final_pipeline_comparison}
+
+\section{Retrieval Timing}
+
+\begin{table}[H]
+\centering
+\caption{Initial retrieval timings from execution logs}
+\begin{tabular}{lrr}
+\toprule
+Measurement & SciFact & NFCorpus\\
+\midrule
+BM25 index build (s) & 2.9 & 1.7\\
+BM25 mean query time (ms) & 0.6 & 0.2\\
+Pretrained corpus encoding (s) & 17 & 12\\
+Pretrained exact search (ms/query) & 0.48 & 0.33\\
+Fine-tuned corpus encoding (s) & 16 & 12\\
+Fine-tuned exact search (ms/query) & 0.46 & 0.65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact dense search was measured using
+batched operations, while the final HNSW
+search was measured per query.
+
+Therefore, these timings are not a controlled
+speed comparison between exact and approximate
+search.
+
+The document collections are also relatively
+small, so the scalability advantage of HNSW
+cannot be fully established using these
+experiments alone.
+
+\section{Live Retrieval Testing}
+
+After training and selecting the final retrieval
+configuration, I tested the saved pipeline using
+an independent notebook.
+
+The trained bi-encoder models, FAISS indexes,
+document identifiers and fusion parameters
+were loaded without performing additional
+training.
+
+The purpose of this experiment was to verify
+that the final system could be used for live
+retrieval rather than only producing offline
+evaluation results.
+
+\begin{table}[H]
+\centering
+\caption{Final pipeline testing cases}
+\begin{tabular}{lrr}
+\toprule
+Test type & SciFact & NFCorpus\\
+\midrule
+Random benchmark queries & 10 & 10\\
+Manually written queries & 5 & 5\\
+Edge-case queries & 3 & 3\\
+\midrule
+Total & 18 & 18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Random Benchmark Query Evaluation}
+
+Ten test queries were selected from each dataset
+using random seed 42.
+
+The same queries were evaluated using the
+individual retrieval methods and the final
+hybrid pipeline.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Retrieval results on randomly sampled benchmark queries}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & System & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & BM25 & \textbf{0.6268} & 1.0000 & \textbf{0.5510} & 0.5572\\
+SciFact & Dense HNSW & 0.5059 & 1.0000 & 0.4492 & 0.4579\\
+SciFact & Hybrid & 0.5774 & 1.0000 & 0.5400 & \textbf{0.5627}\\
+\midrule
+NFCorpus & BM25 & 0.5203 & 0.3706 & \textbf{0.7000} & 0.3372\\
+NFCorpus & Dense HNSW & 0.4330 & 0.4630 & 0.5643 & 0.2442\\
+NFCorpus & Hybrid & \textbf{0.5499} & \textbf{0.5140} & 0.6750 & \textbf{0.3496}\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+% \reportfigure
+% {random_query_comparison.png}
+% {Comparison of retrieval methods on randomly sampled benchmark queries}
+% {fig:random_query_comparison}
+
+An interesting observation is that BM25
+achieved better nDCG than the hybrid on the
+sampled SciFact queries.
+
+However, the hybrid achieved a slightly
+higher MAP@100.
+
+All three systems achieved Recall@100 of
+1.0 on the sampled SciFact queries.
+
+The differences in nDCG and MRR therefore
+resulted from differences in the ordering
+of relevant documents.
+
+On NFCorpus, the hybrid achieved the highest
+nDCG, Recall and MAP.
+
+Its Recall@100 of 0.5140 represents an
+improvement of approximately 38.7\%
+relative to BM25 on the sampled queries.
+
+These observations should not replace the
+complete benchmark evaluation because the
+random sample contains only ten queries
+per dataset.
+
+\subsection{Saved and Live Retrieval Agreement}
+
+To verify that the loaded retrieval pipeline
+was consistent with the saved evaluation
+artifacts, the live rankings were compared
+with the previously saved rankings for
+the same benchmark queries.
+
+\begin{table}[H]
+\centering
+\caption{Agreement between saved and live retrieval results}
+\begin{tabular}{lr}
+\toprule
+Measurement & Result\\
+\midrule
+Benchmark queries & 20\\
+Mean top-100 overlap & 1.0000\\
+Mean top-10 overlap & 1.0000\\
+Identical top-ranked document & 20/20\\
+Identical nDCG@10 & 20/20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All twenty queries produced the same top-ranked
+document and the same top-10 and top-100
+document sets as the corresponding saved results.
+
+The calculated nDCG@10 was also identical
+for all twenty queries.
+
+This provides evidence that the saved models,
+document identifier mappings, FAISS indexes
+and fusion settings were consistent for the
+evaluated queries.
+
+\subsection{Live Query Latency}
+
+The saved models and retrieval structures
+were initialized before performing the
+timed search operations.
+
+\begin{table}[H]
+\centering
+\caption{Measured live retrieval latency after initialization}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Queries & Mean (ms) & P95 (ms)\\
+\midrule
+SciFact & 10 & 17.84 & 22.10\\
+NFCorpus & 10 & 12.66 & 14.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The latency measurement includes query encoding,
+BM25 retrieval, FAISS search and weighted
+score fusion.
+
+Model initialization and warm-up are excluded.
+
+The results demonstrate that the initialized
+hybrid pipeline can retrieve documents with
+relatively low latency in the testing environment.
+
+However, the measured values should not be
+generalized to different hardware or much
+larger document collections.
+
+\subsection{Custom Query Testing}
+
+In addition to benchmark queries, the pipeline
+was tested using manually written scientific
+claims and biomedical information needs.
+
+The queries covered topics such as:
+
+\begin{itemize}
+    \item Vitamin D deficiency and osteoporosis.
+    \item Physical activity and cardiovascular health.
+    \item Smoking and lung cancer.
+    \item Antibiotics and viral infections.
+    \item Sleep deprivation and cognitive performance.
+    \item Cholesterol reduction.
+    \item Health benefits of green tea.
+    \item Obesity and type 2 diabetes.
+    \item Vitamin B12 deficiency.
+    \item Plant-based diets and cardiovascular disease.
+\end{itemize}
+
+The system returned ranked documents for the
+manually written queries.
+
+Since these queries do not have benchmark
+relevance judgments, nDCG, Recall, MRR and
+MAP cannot be calculated reliably.
+
+The returned documents can instead be
+examined qualitatively using their titles,
+abstracts and retrieval scores.
+
+% \reportfigure
+% {custom_query_demo.png}
+% {Example of live retrieval using a manually written query}
+% {fig:custom_query_demo}
+
+The system retrieves potentially relevant
+scientific evidence. It does not independently
+determine whether a scientific claim is true
+or false.
+
+\subsection{Edge-Case Testing}
+
+Three edge-case inputs were evaluated on
+each dataset.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Edge-case testing of the final retrieval pipeline}
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+Dataset & Input & Observed behaviour\\
+\midrule
+SciFact & Empty query & Rejected\\
+SciFact & Whitespace only & Rejected\\
+SciFact & Unrecognizable text & Returned 100 documents\\
+NFCorpus & Empty query & Rejected\\
+NFCorpus & Whitespace only & Rejected\\
+NFCorpus & Unrecognizable text & Returned 100 documents\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The empty and whitespace-only queries were
+correctly rejected by the testing interface.
+
+However, the unrecognizable non-empty query
+
+\begin{quote}
+zzzxqv unrecognizable query xyzzy
+\end{quote}
+
+returned 100 documents on both datasets.
+
+This demonstrates an important limitation
+of nearest-neighbour retrieval.
+
+A dense retrieval model can generate an
+embedding for an unrecognizable query, and
+the vector index can return the closest
+available documents even if none are useful.
+
+The final system does not implement a
+confidence-based rejection threshold.
+
+% =====================================================
+\chapter{Limitations and Future Work}
+
+\section{BM25 Limitations}
+
+BM25 relies on lexical overlap.
+
+It may fail to identify relationships between
+different terms that describe the same concept.
+
+Stop-word removal may also remove important
+information from scientific claims, especially
+words expressing negation.
+
+Domain-aware preprocessing and preservation
+of important negation terms could be investigated.
+
+\section{Dense Retrieval Limitations}
+
+A fixed-size embedding may not retain all
+information contained in a scientific abstract.
+
+The maximum input length of 256 tokens can
+also result in truncation.
+
+Passage-level retrieval or a domain-specific
+embedding model may improve the representation
+of longer scientific documents.
+
+The edge-case experiments also showed that
+dense retrieval can return documents for
+meaningless input queries.
+
+\section{Bi-Encoder Training Limitations}
+
+In-batch negatives can contain unjudged
+relevant documents.
+
+Although known positives are masked, incomplete
+relevance judgments may still introduce incorrect
+negative examples.
+
+Increasing the number of training queries and
+positive pairs improved retrieval effectiveness,
+particularly on NFCorpus.
+
+However, increasing the training budget also
+increases computational requirements.
+
+Differences in training data, epoch budgets
+and optimization schedules must be considered
+when interpreting the contribution of individual
+training settings.
+
+\section{Fusion Limitations}
+
+The same fusion weight is applied to every
+query within a dataset.
+
+A query containing an exact chemical name may
+benefit from a larger lexical contribution,
+whereas a descriptive query may benefit from
+a larger dense contribution.
+
+The random-query experiments demonstrated that
+some queries benefit more from BM25, while
+others benefit more from dense retrieval.
+
+Query-dependent fusion could address this
+limitation.
+
+\section{Cross-Encoder Limitations}
+
+The cross-encoder training objective uses
+binary relevance labels.
+
+It does not explicitly model differences
+between partially relevant and highly
+relevant documents.
+
+Potential improvements include grade-aware
+training, pairwise ranking losses, improved
+negative sampling and longer input sequences.
+
+Combining the cross-encoder score with the
+hybrid score is another possible extension.
+
+\section{Approximate Search Limitations}
+
+Only one HNSW configuration was used in
+the final implementation.
+
+The selected document collections are
+relatively small and do not demonstrate
+large-scale retrieval behaviour.
+
+The independent live latency sample contains
+only ten benchmark queries per dataset.
+
+A stronger efficiency study should use
+identical hardware, batching conditions
+and timing boundaries.
+
+\section{Computational Limitations}
+
+The larger training experiments required
+considerably more computation than the
+restricted training configurations.
+
+An exploratory three-epoch cross-encoder
+training run on NFCorpus was interrupted
+before completion because of the available
+Colab resources.
+
+The larger training-budget experiments were
+also performed on Kaggle using separate
+experimental workspaces.
+
+Saving intermediate checkpoints, including
+optimizer and scheduler states, would allow
+interrupted training to be resumed without
+repeating the entire experiment.
+
+\section{Evaluation Limitations}
+
+The experiments use only two datasets and
+one main neural model family.
+
+No statistical significance conclusion is
+made from the aggregate comparison files alone.
+
+The exploratory training-budget experiments
+were motivated partly by observations from
+the initial test results.
+
+An untouched additional evaluation dataset
+would be useful for confirming improvements.
+
+The randomly selected live test queries provide
+a useful demonstration of retrieval behaviour,
+but they constitute a relatively small sample.
+
+The manually written queries do not have
+independent relevance judgments and therefore
+cannot be used for quantitative benchmark
+evaluation.
+
+\section{Planned Extensions}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Possible future improvements}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Experiment & Purpose\\
+\midrule
+Grade-aware CE objective &
+Preserve NFCorpus relevance distinctions.\\
+Hybrid and CE interpolation &
+Avoid completely replacing first-stage ranking scores.\\
+Improved negative sampling &
+Reduce incorrect negative supervision.\\
+Query-dependent fusion &
+Adapt lexical and semantic contributions to individual queries.\\
+Confidence-based rejection &
+Avoid returning results for meaningless input queries.\\
+Checkpoint recovery &
+Prevent loss of progress after GPU interruptions.\\
+Larger document collections &
+Evaluate retrieval scalability and index performance.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These extensions address the limitations observed
+during the completed experiments without requiring
+changes to the current dataset partitions.
+
+% =====================================================
+\chapter{Conclusion}
+
+The main purpose of this project was to
+understand the individual contributions
+of lexical retrieval, dense retrieval,
+hybrid fusion and cross-encoder re-ranking.
+
+BM25 provided a strong traditional baseline.
+The pretrained dense model did not consistently
+outperform BM25 in terms of nDCG, but it
+provided useful additional candidate coverage,
+particularly on NFCorpus.
+
+Fine-tuning improved SciFact dense retrieval.
+The initial NFCorpus results were mixed, which
+motivated an investigation of different
+training-query and positive-pair budgets.
+
+Increasing the number of training queries
+and using more available positive relevance
+judgments provided useful improvements in
+NFCorpus retrieval effectiveness.
+
+The most consistent improvement came from
+combining BM25 and dense retrieval.
+
+Weighted fusion of BM25 and fine-tuned dense
+retrieval achieved the strongest validation
+results in the restricted-training comparison.
+The final comparison using the selected
+full-data models also retained this configuration.
+
+An important outcome of the project was
+that cross-encoder re-ranking did not
+automatically improve retrieval performance.
+
+The pretrained cross-encoder improved some
+weaker first-stage rankings. However,
+cross-encoder re-ranking was not selected
+for the final hybrid pipeline on either
+dataset.
+
+The unchanged Recall@100 observed in the
+re-ranking experiments showed that the
+candidate set remained the same. The main
+problem was therefore the ordering of the
+retrieved documents.
+
+Based on these observations, I selected
+weighted hybrid retrieval without
+cross-encoder re-ranking.
+
+Both datasets use a BM25 weight of 0.4
+and a dense retrieval weight of 0.6.
+
+FAISS HNSW was used to implement approximate
+dense retrieval.
+
+\begin{table}[H]
+\centering
+\caption{Final test results of the selected retrieval pipeline}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & nDCG & Recall & MRR & MAP\\
+\midrule
+SciFact & 0.7548 & 0.9743 & 0.7225 & 0.7160\\
+NFCorpus & 0.3906 & 0.4377 & 0.5585 & 0.2190\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final pipeline achieved improvements on
+both datasets compared with the restricted
+training configuration.
+
+The improvement was particularly noticeable
+on NFCorpus, where Recall@100 increased from
+0.3271 to 0.4377 and MAP@100 increased from
+0.1721 to 0.2190.
+
+The live retrieval tests also demonstrated
+that the saved models and indexes could
+be used without retraining.
+
+All twenty randomly selected benchmark
+queries produced the same top-ranked
+document, top-10 document set, top-100
+document set and nDCG@10 as the
+corresponding saved rankings.
+
+The final testing experiments also revealed
+remaining limitations.
+
+Some queries obtained high candidate recall
+but poor top-ten ranking effectiveness.
+Other queries failed to retrieve any judged
+relevant documents within the candidate
+set.
+
+Overall, the project demonstrated that
+adding more components does not necessarily
+produce a better retrieval system.
+
+The effectiveness of a retrieval pipeline
+depends on the individual models, training
+data, fusion strategy and the interaction
+between these components.
+
+The final implementation provides a working
+hybrid information retrieval system together
+with its training experiments, evaluation
+results and live retrieval demonstration.
+
+% =====================================================
+% References
+% =====================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{beir}
+N. Thakur et al.,
+``BEIR: A Heterogeneous Benchmark for Zero-shot
+Evaluation of Information Retrieval Models,''
+NeurIPS Datasets and Benchmarks, 2021.
+
+\bibitem{scifact}
+D. Wadden et al.,
+``Fact or Fiction: Verifying Scientific Claims,''
+Proceedings of EMNLP, 2020.
+
+\bibitem{nfcorpus}
+V. Boteva et al.,
+``A Full-Text Learning to Rank Dataset for
+Medical Information Retrieval,''
+ECIR, 2016.
+
+\bibitem{bm25}
+S. Robertson and H. Zaragoza,
+``The Probabilistic Relevance Framework:
+BM25 and Beyond,''
+Foundations and Trends in Information Retrieval,
+2009.
+
+\bibitem{sbert}
+N. Reimers and I. Gurevych,
+``Sentence-BERT: Sentence Embeddings using
+Siamese BERT-Networks,''
+Proceedings of EMNLP-IJCNLP, 2019.
+
+\bibitem{minilm}
+W. Wang et al.,
+``MiniLM: Deep Self-Attention Distillation for
+Task-Agnostic Compression of Pre-Trained
+Transformers,''
+NeurIPS, 2020.
+
+\bibitem{rrf}
+G. V. Cormack, C. L. A. Clarke and S. Buettcher,
+``Reciprocal Rank Fusion Outperforms Condorcet
+and Individual Rank Learning Methods,''
+SIGIR, 2009.
+
+\bibitem{reranking}
+R. Nogueira and K. Cho,
+``Passage Re-ranking with BERT,''
+arXiv:1901.04085, 2019.
+
+\bibitem{faiss}
+J. Johnson, M. Douze and H. Jegou,
+``Billion-scale Similarity Search with GPUs,''
+IEEE Transactions on Big Data, 2019.
+
+\bibitem{hnsw}
+Y. A. Malkov and D. A. Yashunin,
+``Efficient and Robust Approximate Nearest
+Neighbor Search Using Hierarchical Navigable
+Small World Graphs,''
+IEEE Transactions on Pattern Analysis and
+Machine Intelligence, 2020.
+
+\end{thebibliography}
+
+\end{document}

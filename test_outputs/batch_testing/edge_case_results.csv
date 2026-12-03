@@ -1,0 +1,7 @@
+dataset,query,status,returned_documents,top_title,note
+scifact,,rejected,0,,Enter a non-empty query.
+scifact,   ,rejected,0,,Enter a non-empty query.
+scifact,zzzxqv unrecognizable query xyzzy,returned ranking,100,"Zmpste24 deficiency in mice causes spontaneous bone fractures, muscle weakness, and a prelamin A processing defect.",No qrels; relevance not established.
+nfcorpus,,rejected,0,,Enter a non-empty query.
+nfcorpus,   ,rejected,0,,Enter a non-empty query.
+nfcorpus,zzzxqv unrecognizable query xyzzy,returned ranking,100,Effective Heat Inactivation of Mycobacterium avium subsp. paratuberculosis in Raw Milk Contaminated with Naturally Infected Feces,No qrels; relevance not established.

@@ -1,0 +1,8 @@
+  S01 BM25: val nDCG=0.2981 | test nDCG=0.3292
+  S02 Pretrained dense: val nDCG=0.3024 | test nDCG=0.3167
+  S03 Fine-tuned dense: val nDCG=0.3814 | test nDCG=0.3582
+  S04 BM25 + pretrained dense (RRF): val nDCG=0.3281 | test nDCG=0.3557
+  S05 BM25 + fine-tuned dense (RRF): val nDCG=0.3689 | test nDCG=0.3836
+  S06 BM25 + pretrained dense (weighted): val nDCG=0.3330 | test nDCG=0.3529
+  S07 BM25 + fine-tuned dense (weighted): val nDCG=0.3931 | test nDCG=0.3906
+nfcorpus: best overall=S07; best hybrid=S07 (validation only)

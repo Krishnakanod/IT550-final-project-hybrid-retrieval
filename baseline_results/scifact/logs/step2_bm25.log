@@ -1,0 +1,6 @@
+
+===== scifact: BM25 (k1=1.2, b=0.75, stemming=on) =====
+index time 1.5s | avg query time 0.4 ms | vocabulary 26,291 terms
+split   NDCG@10  Recall@100   MRR@10   MAP@100
+val      0.7238      0.9568   0.6943    0.6928
+test     0.6918      0.9309   0.6528    0.6466

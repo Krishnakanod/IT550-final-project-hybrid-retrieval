@@ -1,0 +1,61 @@
+dataset,query_id,query,system,ndcg@10,recall@100,mrr@10,map@100,hybrid_live_ms
+scifact,1266,"The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",bm25,1.0,1.0,1.0,1.0,
+scifact,1266,"The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",dense_hnsw,0.3562071871080222,1.0,0.16666666666666666,0.16666666666666666,
+scifact,1266,"The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",hybrid,1.0,1.0,1.0,1.0,24.50887899999543
+scifact,1086,Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.,bm25,1.0,1.0,1.0,1.0,
+scifact,1086,Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.,dense_hnsw,1.0,1.0,1.0,1.0,
+scifact,1086,Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.,hybrid,1.0,1.0,1.0,1.0,19.16479600004095
+scifact,312,De novo assembly of sequence data has more specific contigs than unassembled sequence data.,bm25,0.2890648263178879,1.0,0.1,0.1,
+scifact,312,De novo assembly of sequence data has more specific contigs than unassembled sequence data.,dense_hnsw,0.0,1.0,0.0,0.019230769230769232,
+scifact,312,De novo assembly of sequence data has more specific contigs than unassembled sequence data.,hybrid,0.0,1.0,0.0,0.05263157894736842,16.166306000059194
+scifact,239,Cellular aging closely links to an older appearance.,bm25,0.0,1.0,0.0,0.0625,
+scifact,239,Cellular aging closely links to an older appearance.,dense_hnsw,0.0,1.0,0.0,0.04,
+scifact,239,Cellular aging closely links to an older appearance.,hybrid,0.0,1.0,0.0,0.08333333333333333,14.116413000010652
+scifact,213,CRP is not predictive of postoperative mortality following Coronary Artery Bypass Graft (CABG) surgery.,bm25,0.3562071871080222,1.0,0.16666666666666666,0.16666666666666666,
+scifact,213,CRP is not predictive of postoperative mortality following Coronary Artery Bypass Graft (CABG) surgery.,dense_hnsw,0.38685280723454163,1.0,0.2,0.2,
+scifact,213,CRP is not predictive of postoperative mortality following Coronary Artery Bypass Graft (CABG) surgery.,hybrid,0.38685280723454163,1.0,0.2,0.2,18.411955000146918
+scifact,1290,There is an inverse relationship between hip fractures and statin use.,bm25,1.0,1.0,1.0,1.0,
+scifact,1290,There is an inverse relationship between hip fractures and statin use.,dense_hnsw,1.0,1.0,1.0,1.0,
+scifact,1290,There is an inverse relationship between hip fractures and statin use.,hybrid,1.0,1.0,1.0,1.0,16.531957000097464
+scifact,124,Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.,bm25,1.0,1.0,1.0,1.0,
+scifact,124,Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.,dense_hnsw,1.0,1.0,1.0,1.0,
+scifact,124,Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.,hybrid,1.0,1.0,1.0,1.0,16.485191999890958
+scifact,887,Only a minority of cells survive development after differentiation into stress-resistant spores.,bm25,0.3333333333333333,1.0,0.14285714285714285,0.14285714285714285,
+scifact,887,Only a minority of cells survive development after differentiation into stress-resistant spores.,dense_hnsw,0.0,1.0,0.0,0.027777777777777776,
+scifact,887,Only a minority of cells survive development after differentiation into stress-resistant spores.,hybrid,0.0,1.0,0.0,0.09090909090909091,15.845641999931104
+scifact,1204,The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle stem cells.,bm25,1.0,1.0,1.0,1.0,
+scifact,1204,The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle stem cells.,dense_hnsw,1.0,1.0,1.0,1.0,
+scifact,1204,The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle stem cells.,hybrid,1.0,1.0,1.0,1.0,19.033983999861448
+scifact,628,Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.,bm25,0.2890648263178879,1.0,0.1,0.1,
+scifact,628,Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.,dense_hnsw,0.31546487678572877,1.0,0.125,0.125,
+scifact,628,Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.,hybrid,0.38685280723454163,1.0,0.2,0.2,18.11662599993724
+nfcorpus,PLAIN-1568,maple syrup,bm25,1.0,1.0,1.0,1.0,
+nfcorpus,PLAIN-1568,maple syrup,dense_hnsw,0.38685280723454163,0.5,0.5,0.25,
+nfcorpus,PLAIN-1568,maple syrup,hybrid,0.9197207891481876,1.0,1.0,0.8333333333333333,13.742163999950208
+nfcorpus,PLAIN-1130,ergothioneine,bm25,1.0,1.0,1.0,1.0,
+nfcorpus,PLAIN-1130,ergothioneine,dense_hnsw,0.6309297535714575,1.0,0.5,0.5,
+nfcorpus,PLAIN-1130,ergothioneine,hybrid,1.0,1.0,1.0,1.0,13.476405999881536
+nfcorpus,PLAIN-2354,walnut oil,bm25,0.36005461457723403,0.4,0.5,0.2,
+nfcorpus,PLAIN-2354,walnut oil,dense_hnsw,0.11305340175787204,1.0,0.14285714285714285,0.11732707180983044,
+nfcorpus,PLAIN-2354,walnut oil,hybrid,0.24816574496561808,1.0,0.25,0.15863731992583083,12.002475000144841
+nfcorpus,PLAIN-2220,tempeh,bm25,0.2350455494144854,0.1111111111111111,1.0,0.1111111111111111,
+nfcorpus,PLAIN-2220,tempeh,dense_hnsw,0.2320221445693426,0.3333333333333333,0.5,0.10774410774410774,
+nfcorpus,PLAIN-2220,tempeh,hybrid,0.2999655454876333,0.4444444444444444,0.5,0.14524959742351046,12.050701999896773
+nfcorpus,PLAIN-2113,soil health,bm25,0.0,0.0,0.0,0.0,
+nfcorpus,PLAIN-2113,soil health,dense_hnsw,0.0,0.0,0.0,0.0,
+nfcorpus,PLAIN-2113,soil health,hybrid,0.0,0.0,0.0,0.0,12.096765000023879
+nfcorpus,PLAIN-1710,neurocysticercosis,bm25,1.0,0.8125,1.0,0.8125,
+nfcorpus,PLAIN-1710,neurocysticercosis,dense_hnsw,1.0,1.0,1.0,0.9678030303030303,
+nfcorpus,PLAIN-1710,neurocysticercosis,hybrid,1.0,1.0,1.0,0.9678030303030303,14.228804000140371
+nfcorpus,PLAIN-1527,liver disease,bm25,0.8364586133797036,0.17326732673267325,1.0,0.11101471559532725,
+nfcorpus,PLAIN-1527,liver disease,dense_hnsw,0.9266360779006398,0.400990099009901,1.0,0.35768556460657075,
+nfcorpus,PLAIN-1527,liver disease,hybrid,1.0,0.2623762376237624,1.0,0.2028902319493675,12.275472000055743
+nfcorpus,PLAIN-561,aneurysm,bm25,0.3589542101716347,0.08,1.0,0.08,
+nfcorpus,PLAIN-561,aneurysm,dense_hnsw,0.2863459897524692,0.24,1.0,0.05771543845083859,
+nfcorpus,PLAIN-561,aneurysm,hybrid,0.3589542101716347,0.24,1.0,0.08882654956194971,12.699621999900046
+nfcorpus,PLAIN-1441,Japan,bm25,0.4124497136428909,0.12903225806451613,0.5,0.05762376542107772,
+nfcorpus,PLAIN-1441,Japan,dense_hnsw,0.7542686714597936,0.15591397849462366,1.0,0.08375312846319358,
+nfcorpus,PLAIN-1441,Japan,hybrid,0.67269340399873,0.1935483870967742,1.0,0.09953127992649,11.990867000122307
+nfcorpus,PLAIN-782,Bush administration,bm25,0.0,0.0,0.0,0.0,
+nfcorpus,PLAIN-782,Bush administration,dense_hnsw,0.0,0.0,0.0,0.0,
+nfcorpus,PLAIN-782,Bush administration,hybrid,0.0,0.0,0.0,0.0,12.01506999996127

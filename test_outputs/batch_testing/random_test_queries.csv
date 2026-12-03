@@ -1,0 +1,21 @@
+dataset,query_id,query,relevant_documents
+scifact,1266,"The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",1
+scifact,1086,Sildenafil improves erectile function in men who experience sexual dysfunction as a result of the use of SSRI antidepressants.,1
+scifact,312,De novo assembly of sequence data has more specific contigs than unassembled sequence data.,1
+scifact,239,Cellular aging closely links to an older appearance.,1
+scifact,213,CRP is not predictive of postoperative mortality following Coronary Artery Bypass Graft (CABG) surgery.,1
+scifact,1290,There is an inverse relationship between hip fractures and statin use.,1
+scifact,124,Antiretroviral therapy reduces rates of tuberculosis across a broad range of CD4 strata.,1
+scifact,887,Only a minority of cells survive development after differentiation into stress-resistant spores.,1
+scifact,1204,The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle stem cells.,1
+scifact,628,Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.,1
+nfcorpus,PLAIN-1568,maple syrup,2
+nfcorpus,PLAIN-1130,ergothioneine,1
+nfcorpus,PLAIN-2354,walnut oil,5
+nfcorpus,PLAIN-2220,tempeh,9
+nfcorpus,PLAIN-2113,soil health,1
+nfcorpus,PLAIN-1710,neurocysticercosis,16
+nfcorpus,PLAIN-1527,liver disease,202
+nfcorpus,PLAIN-561,aneurysm,25
+nfcorpus,PLAIN-1441,Japan,186
+nfcorpus,PLAIN-782,Bush administration,2
